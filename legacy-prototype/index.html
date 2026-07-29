@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TISEZA Investment Monitoring & Evaluation (TIME) Executive Intelligence Platform for commitments, implementation, and regional distribution tracking.">
+  <title>TIME Dashboard - Tanzania Investment and Special Economic Zones Authority</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Developer Toolbar for Role & Viewport Simulations -->
+  <div id="dev-toolbar" aria-label="Developer Preview Controls">
+    <div class="dev-controls">
+      <div class="dev-group">
+        <label for="dev-role-select" style="font-weight: 600; color: var(--slate-400);">Simulated Role:</label>
+        <select id="dev-role-select" style="background: var(--slate-800); border: 1px solid var(--slate-700); color: white; padding: 4px 8px; border-radius: var(--radius-sm); font-size: 12px; outline: none; cursor: pointer;">
+          <option value="executive">1. Executive Director</option>
+          <option value="me_officer">2. M&E Officer</option>
+          <option value="sector_officer">3. Sector Officer</option>
+          <option value="regional_officer">4. Regional Officer</option>
+          <option value="comm_officer">5. Communications Officer</option>
+          <option value="admin">6. System Administrator</option>
+          <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <span class="role-badge">TISEZA TIME Intelligence Hub v1.2</span>
+    </div>
+  </div>
+
+  <!-- Master App Root -->
+  <div id="app-root">
+    
+    
+  <!-- AUTHENTICATION GATEWAY -->
+  <div id="auth-container" class="active">
+    
+    <!-- LANDING PAGE -->
+    <div id="screen-landing" class="auth-page active">
+      <div class="landing-content">
+        <div class="landing-logo">
+          <div class="logo-icon" style="width:48px;height:48px;font-size:20px;">TZ</div>
+          <h1>TISEZA TIME</h1>
+          <p>Investment Monitoring & Evaluation System</p>
+        </div>
+        <div class="landing-options">
+          <div class="landing-card" onclick="showAuthScreen('screen-login-staff')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" /></svg>
+            <h3>Internal Management Portal</h3>
+            <p>For TISEZA staff and authorized government users</p>
+            <button class="btn btn-primary">Sign in as Staff</button>
+          </div>
+          <div class="landing-card" onclick="showAuthScreen('screen-login-investor')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+            <h3>Investor Portal</h3>
+            <p>Secure self-service access for registered investors</p>
+            <button class="btn btn-secondary">Sign in as Investor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAFF LOGIN -->
+    <div id="screen-login-staff" class="auth-page">
+      <div class="login-box">
+        <button class="btn-back" onclick="showAuthScreen('screen-landing')">← Back</button>
+        <div class="login-header">
+          <h2>Staff Portal Login</h2>
+          <p>Sign in to the TISEZA Internal Management System</p>
+        </div>
+        <form onsubmit="handleLogin(event, 'internal')">
+          <div class="filter-group">
+            <label class="filter-label">Email Address</label>
+            <input type="email" class="filter-input" value="executive@tiseza.go.tz" required>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Password</label>
+            <input type="password" class="filter-input" value="password" required>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:20px;">
+            <label><input type="checkbox"> Remember Me</label>
+            <a href="#" style="color:var(--tz-blue);">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- INVESTOR LOGIN -->
+    <div id="screen-login-investor" class="auth-page">
+      <div class="login-box investor-theme">
+        <button class="btn-back" onclick="showAuthScreen('screen-landing')">← Back</button>
+        <div class="login-header">
+          <h2>Investor Portal Login</h2>
+          <p>Access your investment profiles and communications</p>
+        </div>
+        <form onsubmit="handleLogin(event, 'investor')">
+          <div class="filter-group">
+            <label class="filter-label">Investor ID or Registered Email</label>
+            <input type="text" class="filter-input" value="INV-001" required>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Password</label>
+            <input type="password" class="filter-input" value="password" required>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:20px;">
+            <a href="#" style="color:var(--tz-green);">Activate Account</a>
+            <a href="#" style="color:var(--slate-500);">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-secondary" style="width:100%; background:var(--tz-green); color:white; border:none;">Sign In</button>
+          <div style="text-align:center; margin-top:16px; font-size:12px;">
+            <a href="#" style="color:var(--slate-500);">Contact Support</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary App Container -->
+  <div id="app-container" style="display:none;">
+
+        
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar-internal" class="sidebar">
+          <div class="sidebar-logo">
+            <div class="logo-icon" aria-hidden="true">TZ</div>
+            <div class="logo-text">
+              <span class="logo-title">TISEZA TIME</span>
+              <span class="logo-subtitle">Investment Hub</span>
+            </div>
+          </div>
+          
+          <ul class="sidebar-menu">
+            <li class="menu-section-header">National Monitoring</li>
+            <li class="menu-item active" data-tab="executive">
+              <a href="#" aria-label="Executive Dashboard">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                <span class="menu-item-text">Executive Dashboard</span>
+              </a>
+            </li>
+
+            <li class="menu-item" data-tab="alerts">
+              <a href="#" aria-label="Executive Alerts">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span class="menu-item-text">Executive Alerts</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="portfolio">
+              <a href="#" aria-label="Investor Portfolio">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+                </svg>
+                <span class="menu-item-text">Investor Portfolio</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="monitoring">
+              <a href="#" aria-label="Project Monitoring">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0018 4.5h-3m-6 0H6a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 006 19.5h3m6-15V1.5m0 3v3.75m0-3.75a1.5 1.5 0 013 0v3.75m-9 0h9" />
+                </svg>
+                <span class="menu-item-text">Project Kanban</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="me">
+              <a href="#" aria-label="Monitoring & Evaluation Performance Dashboard">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="menu-item-text">M&E Scorecards</span>
+              </a>
+            </li>
+
+            <li class="menu-section-header">Intelligence & Mapping</li>
+            <li class="menu-item" data-tab="analytics">
+              <a href="#" aria-label="Analytics Insights">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+                <span class="menu-item-text">Data Analytics</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="gis">
+              <a href="#" aria-label="GIS Mapping Hub">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-3.485C16.19 14.28 17.5 13.23 17.5 12c0-1.75-2.073-3.238-3.953-3.993a.75.75 0 00-.594 0C11.073 8.762 9 10.25 9 12c0 1.23 1.31 2.28 2.497 3.265m0 0C10.31 16.28 9 17.27 9 18.5c0 1.75 2.073 3.238 3.953 3.993a.75.75 0 00.594 0c1.88-.755 3.953-2.243 3.953-3.993 0-1.23-1.31-2.28-2.497-3.265M12 12v.008H12V12z" />
+                </svg>
+                <span class="menu-item-text">GIS Mapping</span>
+              </a>
+            </li>
+
+            
+            <li class="menu-item" data-tab="investor-portal">
+              <a href="#" aria-label="Investor Portal">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+                <span class="menu-item-text">Investor Portal</span>
+              </a>
+            </li>
+
+            <li class="menu-section-header">Relations & Logs</li>
+            <li class="menu-item" data-tab="communication">
+              <a href="#" aria-label="Communication Centre Inbox">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+                <span class="menu-item-text">Communications</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="reports">
+              <a href="#" aria-label="Professional Report Builder">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+                <span class="menu-item-text">Report Builder</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="import">
+              <a href="#" aria-label="Excel Data Import Portal">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="menu-item-text">Excel Data Import</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="admin">
+              <a href="#" aria-label="System Administration Portal">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.105 7.077l1.41.513m14.095 5.13l1.41.513M9.193 2.128l.513 1.41m4.795 12.095l.513 1.41M11 3v2m0-2h2m-2 14v2m0-2h2" />
+                </svg>
+                <span class="menu-item-text">Administration</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="sidebar-footer">
+            <div class="user-profile-widget">
+              <div class="avatar" aria-label="User profile photo avatar">ED</div>
+              <div class="user-info">
+                <span class="user-name" id="profile-name">Executive Director</span>
+                <span class="user-role" id="profile-role-text">Management Oversight</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Investor Sidebar Navigation -->
+        <aside id="sidebar-investor" class="sidebar" style="display:none; background-color: var(--slate-800);">
+          <div class="sidebar-logo">
+            <div class="logo-icon" aria-hidden="true" style="background:var(--tz-green);">TZ</div>
+            <div class="logo-text">
+              <span class="logo-title">TISEZA</span>
+              <span class="logo-subtitle">Investor Portal</span>
+            </div>
+          </div>
+          
+          <ul class="sidebar-menu">
+            <li class="menu-section-header">My Portfolio</li>
+            <li class="menu-item active" data-tab="inv-home">
+              <a href="#" aria-label="Dashboard">
+                <span class="menu-item-text">Dashboard</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="inv-investments">
+              <a href="#" aria-label="My Investments">
+                <span class="menu-item-text">My Investments</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="inv-projects">
+              <a href="#" aria-label="Projects">
+                <span class="menu-item-text">Projects & Progress</span>
+              </a>
+            </li>
+
+            <li class="menu-section-header">Resources</li>
+            <li class="menu-item" data-tab="inv-documents">
+              <a href="#" aria-label="Documents">
+                <span class="menu-item-text">Documents & Certificates</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="inv-comm">
+              <a href="#" aria-label="Communications">
+                <span class="menu-item-text">Communications & Notices</span>
+              </a>
+            </li>
+
+            <li class="menu-section-header">Account</li>
+            <li class="menu-item" data-tab="inv-profile">
+              <a href="#" aria-label="Profile">
+                <span class="menu-item-text">Company Profile</span>
+              </a>
+            </li>
+            <li class="menu-item" data-tab="inv-support">
+              <a href="#" aria-label="Support">
+                <span class="menu-item-text">Support</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="sidebar-footer">
+            <div class="user-profile-widget">
+              <div class="avatar" style="background:var(--tz-green);">INV</div>
+              <div class="user-info">
+                <span class="user-name" id="inv-profile-name">Sino-Tanzania Park</span>
+                <span class="user-role">ID: INV-001</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport Content Area -->
+        <main class="main-content">
+          
+          <!-- Top Header Navigation -->
+          <header class="top-header">
+            <div class="header-left">
+              <button class="hamburger-menu" aria-label="Toggle Sidebar Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:24px;height:24px;"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+              </button>
+              <div class="search-bar-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.602 10.602z" />
+                </svg>
+                <input type="text" id="header-search" class="search-bar" placeholder="Search investor names, IDs, country origin...">
+              </div>
+            </div>
+            
+            <div class="header-right">
+
+              <div class="sync-indicator" aria-label="System Sync Status">
+                <span class="sync-dot online"></span>
+                <span class="sync-text">Online</span>
+              </div>
+
+              <button class="icon-button" aria-label="View recent system notifications">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+                <span class="badge-dot" aria-hidden="true"></span>
+              </button>
+              
+              <button class="quick-action-btn" id="header-quick-action" aria-label="Register new project monitoring file">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                Register Project
+              </button>
+
+              <button class="btn btn-outline" style="padding:4px 10px; font-size:12px; margin-left:12px;" onclick="handleLogout()">
+                Sign Out
+              </button>
+            </div>
+          </header>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 1: EXECUTIVE DASHBOARD                        -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-executive" class="page-container active">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Monitoring Dashboard</div>
+                <h1 class="page-title">Executive Dashboard</h1>
+                <p class="page-subtitle">National Investment Overview & Intelligence Metrics</p>
+              </div>
+            </div>
+
+            <!-- Global Action Filters -->
+            <section class="filters-panel" aria-label="Dashboard Filters">
+              <div class="filter-group">
+                <label class="filter-label" for="filter-year">Fiscal Year</label>
+                <select id="filter-year" class="filter-select">
+                  <option value="2026">2026/27 (Current)</option>
+                  <option value="2025">2025/26</option>
+                  <option value="2024">2024/25</option>
+                  <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="filter-region">Region</label>
+                <select id="filter-region" class="filter-select">
+                  <option value="All">All Regions</option>
+                  <option value="Dar es Salaam">Dar es Salaam</option>
+                  <option value="Morogoro">Morogoro</option>
+                  <option value="Arusha">Arusha</option>
+                  <option value="Mwanza">Mwanza</option>
+                  <option value="Tanga">Tanga</option>
+                  <option value="Dodoma">Dodoma</option>
+                  <option value="Mtwara">Mtwara</option>
+                  <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="filter-sector">Sector Segment</label>
+                <select id="filter-sector" class="filter-select">
+                  <option value="All">All Sectors</option>
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="Agriculture">Agriculture & Agro-processing</option>
+                  <option value="Tourism">Tourism & Hospitality</option>
+                  <option value="Energy">Energy & Infrastructure</option>
+                  <option value="Mining">Mining</option>
+                  <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+              </div>
+            </section>
+
+            <!-- Large KPI Metric Cards Grid -->
+            <section class="kpi-grid" aria-label="Key Performance Indicators">
+              <div class="kpi-card accent-green">
+                <div class="kpi-header">
+                  <span class="kpi-title">Total Registered Portfolios</span>
+                  <div class="kpi-icon-wrapper green">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" /></svg>
+                  </div>
+                </div>
+                <div class="kpi-value" id="kpi-total-investors">8</div>
+                <div class="kpi-footer">
+                  <span class="kpi-trend positive">&#8593; 12.5%</span>
+                  <span class="kpi-comparison">vs last fiscal qtr</span>
+                </div>
+              </div>
+
+              <div class="kpi-card accent-blue">
+                <div class="kpi-header">
+                  <span class="kpi-title">Committed Investment</span>
+                  <div class="kpi-icon-wrapper blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-1.971-.659-1.171-.879-1.171-2.303 0-3.182 1.171-.879 3.07-.879 4.242 0L15 8.7" /></svg>
+                  </div>
+                </div>
+                <div class="kpi-value" id="kpi-committed-investment">$1,070M</div>
+                <div class="kpi-footer">
+                  <span class="kpi-trend positive">&#8593; 24.3%</span>
+                  <span class="kpi-comparison">YTD Commitment Growth</span>
+                </div>
+              </div>
+
+              <div class="kpi-card accent-gold">
+                <div class="kpi-header">
+                  <span class="kpi-title">Investment Realized</span>
+                  <div class="kpi-icon-wrapper gold">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </div>
+                </div>
+                <div class="kpi-value" id="kpi-realized-investment">$503.0M</div>
+                <div class="kpi-footer">
+                  <span class="kpi-trend positive" style="color:var(--tz-green);">&#8595; 2.1%</span>
+                  <span class="kpi-comparison">capital deployment variance</span>
+                </div>
+              </div>
+
+              <div class="kpi-card accent-purple">
+                <div class="kpi-header">
+                  <span class="kpi-title">Realization Rate %</span>
+                  <div class="kpi-icon-wrapper purple">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /></svg>
+                  </div>
+                </div>
+                <div class="kpi-value" id="kpi-realization-rate">47%</div>
+                <div class="kpi-footer">
+                  <span class="kpi-trend neutral">Stable</span>
+                  <span class="kpi-comparison">overall project variance</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Secondary Metrics Grid -->
+            <section class="kpi-grid" aria-label="Secondary Metrics" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+              <div style="background:white; border:1px solid var(--border-color); padding:16px; border-radius:var(--radius-md);">
+                <div style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Jobs Created</div>
+                <div style="font-size:20px; font-weight:700; color:var(--slate-800); margin-top:4px;" id="kpi-jobs-created">12,850</div>
+              </div>
+              <div style="background:white; border:1px solid var(--border-color); padding:16px; border-radius:var(--radius-md);">
+                <div style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Active Projects</div>
+                <div style="font-size:20px; font-weight:700; color:var(--tz-green); margin-top:4px;" id="kpi-active-projects">6</div>
+              </div>
+              <div style="background:white; border:1px solid var(--border-color); padding:16px; border-radius:var(--radius-md);">
+                <div style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Completed Projects</div>
+                <div style="font-size:20px; font-weight:700; color:var(--tz-blue); margin-top:4px;" id="kpi-completed-projects">1</div>
+              </div>
+              <div style="background:white; border:1px solid var(--border-color); padding:16px; border-radius:var(--radius-md);">
+                <div style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Suspended/Cancelled</div>
+                <div style="font-size:20px; font-weight:700; color:var(--danger); margin-top:4px;" id="kpi-suspended-projects">1</div>
+              </div>
+            </section>
+
+            <!-- Dashboard Visual Layout Grid -->
+            <div class="dashboard-grid">
+              <div class="dashboard-card col-8">
+                <div class="card-header">
+                  <span class="card-title">Realized Investment Sector Breakdown</span>
+                </div>
+                <div class="card-body" id="exec-sector-distribution-chart">
+                  <!-- Charts render here dynamically via app.js -->
+                </div>
+              </div>
+
+              <div class="dashboard-card col-4">
+                <div class="card-header">
+                  <span class="card-title">M&E Team Watchlist</span>
+                </div>
+                <div class="card-body" style="display:flex; flex-direction:column; gap:12px;" id="dashboard-reviews-list">
+                  <!-- Dynamic project review feed -->
+                </div>
+              </div>
+
+              <div class="dashboard-card col-12">
+                <div class="card-header">
+                  <span class="card-title">Pending Actions & Incoming Relations</span>
+                </div>
+                <div class="card-body" style="display:flex; flex-direction:column; gap:16px;" id="dashboard-notify-list">
+                  <!-- Notifications render here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 1A: EXECUTIVE ALERTS CENTRE                   -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-alerts" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Priority Alerts</div>
+                <h1 class="page-title">Executive Alerts Centre</h1>
+                <p class="page-subtitle">Prioritized overview of delayed projects, compliance issues, and expiring certificates</p>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+               <div class="dashboard-card col-12">
+                 <div class="card-header"><span class="card-title">Priority Watchlist</span></div>
+                 <div class="card-body" id="alerts-watchlist-container">
+                    <!-- Loaded dynamically -->
+                 </div>
+               </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 11: INVESTOR SELF-SERVICE PORTAL              -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-investor-portal" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">Portal &gt; Dashboard</div>
+                <h1 class="page-title">Investor Self-Service</h1>
+                <p class="page-subtitle">Your active projects, milestones, timeline, and official documents</p>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+               <div class="dashboard-card col-12">
+                 <div class="card-header"><span class="card-title">Investment Lifecycle Timeline</span></div>
+                 <div class="card-body">
+                   <div class="lifecycle-timeline" id="investor-lifecycle-timeline">
+                     <!-- Timeline generated via CSS/JS -->
+                   </div>
+                 </div>
+               </div>
+               
+               <div class="dashboard-card col-8">
+                 <div class="card-header"><span class="card-title">Active Projects & Milestones</span></div>
+                 <div class="card-body" id="investor-projects-container">
+                 </div>
+               </div>
+               
+               <div class="dashboard-card col-4">
+                 <div class="card-header"><span class="card-title">Official Documents</span></div>
+                 <div class="card-body">
+                   <ul class="document-list">
+                     <li style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--slate-200);">Certificate of Incentives <span class="badge success">Active</span></li>
+                     <li style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--slate-200);">Environmental Clearance <span class="badge success">Active</span></li>
+                     <li style="display:flex; justify-content:space-between; align-items:center; padding:10px 0;">Land Title <span class="badge warning">Pending</span></li>
+                   </ul>
+                 </div>
+               </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          
+              <div class="dashboard-card col-12" style="margin-top:20px;">
+                <div class="card-header">
+                  <span class="card-title">National Investment Pipeline & Growth</span>
+                </div>
+                <div class="card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                  <div id="exec-pipeline-chart" style="min-height:200px;">
+                    <!-- Pipeline simulation -->
+                  </div>
+                  <div>
+                    <span style="font-size:12px; font-weight:600; color:var(--slate-500); text-transform:uppercase;">Strategic KPIs</span>
+                    <ul style="list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                      <li style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; font-weight:500;">Investment Growth (YOY)</span>
+                        <span class="badge success">+14.2%</span>
+                      </li>
+                      <li style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; font-weight:500;">Average Time to Operation</span>
+                        <span style="font-weight:600;">18 Months</span>
+                      </li>
+                      <li style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:13px; font-weight:500;">Compliance Rate</span>
+                        <span style="font-weight:600; color:var(--tz-green);">92%</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 2: INVESTOR PORTFOLIO                         -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-portfolio" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Portfolios</div>
+                <h1 class="page-title">Investor Portfolios</h1>
+                <p class="page-subtitle">National Investor Profile Ledger and Capital Deployment Audits</p>
+              </div>
+            </div>
+
+            <!-- Portfolio Status Filters -->
+            <section class="filters-panel">
+              <div class="filter-group">
+                <label class="filter-label" for="portfolio-filter-status">Operation Status</label>
+                <select id="portfolio-filter-status" class="filter-select">
+                  <option value="All">All Portfolios</option>
+                  <option value="Active">Active</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Suspended">Suspended</option>
+                  <option value="Cancelled">Cancelled</option>
+                  <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+              </div>
+              <div style="flex: 2;"></div>
+            </section>
+
+            <!-- Data Table Card -->
+            <div class="dashboard-card">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Investor Name</th>
+                      <th>Origin</th>
+                      <th>Sector</th>
+                      <th>Region Location</th>
+                      <th>Committed Investment</th>
+                      <th>Realized Investment</th>
+                      <th>Project Progress</th>
+                      <th>Status</th>
+                      <th>Assigned Officer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portfolio-table-body">
+                    <!-- Loaded dynamically via app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 3: PROJECT MONITORING (KANBAN)                -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-monitoring" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Projects</div>
+                <h1 class="page-title">Project Implementation Stages</h1>
+                <p class="page-subtitle">Interactive Kanban board monitoring projects from pipeline registration to operational status</p>
+              </div>
+            </div>
+
+            <div class="kanban-board">
+              <!-- Stage 1 -->
+              <div class="kanban-column">
+                <div class="kanban-column-header">
+                  <span>1. Pipeline Registered</span>
+                  <span class="kanban-column-count" id="count-pipeline">0</span>
+                </div>
+                <div class="kanban-column-cards" id="kanban-pipeline"></div>
+              </div>
+              
+              <!-- Stage 2 -->
+              <div class="kanban-column">
+                <div class="kanban-column-header">
+                  <span>2. Incentives Approved</span>
+                  <span class="kanban-column-count" id="count-approved">0</span>
+                </div>
+                <div class="kanban-column-cards" id="kanban-approved"></div>
+              </div>
+
+              <!-- Stage 3 -->
+              <div class="kanban-column">
+                <div class="kanban-column-header">
+                  <span>3. In Progress (Civil Work)</span>
+                  <span class="kanban-column-count" id="count-inprogress">0</span>
+                </div>
+                <div class="kanban-column-cards" id="kanban-inprogress"></div>
+              </div>
+
+              <!-- Stage 4 -->
+              <div class="kanban-column">
+                <div class="kanban-column-header">
+                  <span>4. Fully Operational</span>
+                  <span class="kanban-column-count" id="count-operational">0</span>
+                </div>
+                <div class="kanban-column-cards" id="kanban-operational"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 4: MONITORING & EVALUATION SCREEN             -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-me" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">M&amp;E Portal &gt; Scorecards</div>
+                <h1 class="page-title">Performance Scorecards</h1>
+                <p class="page-subtitle">Quality assurance metrics, traffic-light status, and project health indicators</p>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <!-- Traffic lights -->
+              <div class="dashboard-card col-8">
+                <div class="card-header">
+                  <span class="card-title">Project Health Scorecards</span>
+                </div>
+                <div class="card-body" style="display:flex; flex-direction:column; gap:16px;" id="me-scorecards-grid">
+                  <!-- Load via app.js -->
+                </div>
+              </div>
+
+              <!-- Risk Matrix -->
+              <div class="dashboard-card col-4">
+                <div class="card-header">
+                  <span class="card-title">M&E Project Risk Matrix</span>
+                </div>
+                <div class="card-body">
+                  <span style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Impact Assessment</span>
+                  <div class="risk-matrix">
+                    <span class="matrix-label">High</span>
+                    <div class="risk-cell medium">Med</div>
+                    <div class="risk-cell high">Critical</div>
+                    <div class="risk-cell high">Critical</div>
+
+                    <span class="matrix-label">Med</span>
+                    <div class="risk-cell low">Low</div>
+                    <div class="risk-cell medium">Med</div>
+                    <div class="risk-cell high">Critical</div>
+
+                    <span class="matrix-label">Low</span>
+                    <div class="risk-cell low">Low</div>
+                    <div class="risk-cell low">Low</div>
+                    <div class="risk-cell medium">Med</div>
+
+                    <div></div>
+                    <span class="matrix-label">Low</span>
+                    <span class="matrix-label">Med</span>
+                    <span class="matrix-label">High</span>
+                  </div>
+                  <span style="font-size:11.5px; color:var(--slate-400); display:block; text-align:center;">Probability Rate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 5: DATA ANALYTICS                             -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-analytics" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Analytics</div>
+                <h1 class="page-title">Analytics & Capital Forecasts</h1>
+                <p class="page-subtitle">Detailed growth trends, comparison scales, and sector realized profiles</p>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dashboard-card col-12">
+                <div class="card-header">
+                  <span class="card-title">Realized Investment Compared by Sector Segment ($ Millions)</span>
+                </div>
+                <div class="card-body">
+                  <div id="analytics-bars-container" style="display:flex; justify-content:space-around; align-items:flex-end; min-height:220px; padding:20px 0;">
+                    <!-- Svg bars render here -->
+                  </div>
+                  <div style="display:flex; justify-content:center; gap:20px; font-size:12px; margin-top:20px;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <div style="width:12px; height:12px; background-color:var(--slate-300); border-radius:2px;"></div>
+                      <span>Committed Capital</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <div style="width:12px; height:12px; background-color:var(--tz-green); border-radius:2px;"></div>
+                      <span>Realized Capital</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 6: GIS DASHBOARD                              -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-gis" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Geographic Systems</div>
+                <h1 class="page-title">GIS Spatial Dashboard</h1>
+                <p class="page-subtitle">Interactive map tracking investment distribution, economic zones, and local job creation</p>
+              </div>
+            </div>
+
+            <div class="gis-container">
+              <!-- Geometric Tanzania Map SVG -->
+              <div class="gis-map-panel">
+                <svg viewBox="0 0 500 500" class="tanzania-map-svg">
+                  <!-- Stylized regions of Tanzania for high-fidelity vector representation -->
+                  <!-- Lake Victoria / Mwanza region -->
+                  <path d="M 80 80 L 160 50 L 220 90 L 170 140 L 90 120 Z" class="map-region" data-name="Mwanza" />
+                  
+                  <!-- Northern Tourism / Arusha region -->
+                  <path d="M 220 90 L 320 100 L 360 160 L 290 200 L 230 150 Z" class="map-region" data-name="Arusha" />
+                  
+                  <!-- Northeastern coast / Tanga region -->
+                  <path d="M 360 160 L 420 170 L 440 220 L 370 230 Z" class="map-region" data-name="Tanga" />
+                  
+                  <!-- Central Administrative / Dodoma region -->
+                  <path d="M 170 140 L 290 200 L 310 280 L 190 280 L 160 210 Z" class="map-region" data-name="Dodoma" />
+                  
+                  <!-- Eastern / Morogoro region -->
+                  <path d="M 310 280 L 390 270 L 410 350 L 300 370 L 270 320 Z" class="map-region" data-name="Morogoro" />
+                  
+                  <!-- Coastal Industrial / Dar es Salaam -->
+                  <path d="M 390 270 L 440 250 L 460 300 L 410 320 Z" class="map-region active" data-name="Dar es Salaam" />
+                  
+                  <!-- Southern Border / Mtwara region -->
+                  <path d="M 300 370 L 410 350 L 450 420 L 340 450 Z" class="map-region" data-name="Mtwara" />
+
+                  <!-- Decorative grid/compass markers -->
+                  <circle cx="430" cy="275" r="5" class="map-pin" title="Dar es Salaam Zone" />
+                  <circle cx="130" cy="95" r="4" class="map-pin" title="Mwanza Port Zone" />
+                  <circle cx="395" cy="195" r="4" class="map-pin" title="Tanga Zone" />
+                </svg>
+                <div style="position:absolute; bottom:16px; left:16px; font-size:11.5px; background:rgba(255,255,255,0.9); padding:8px; border-radius:4px; border:1px solid var(--slate-200);">
+                  <strong>Interactive Vector Map</strong><br>
+                  Click a colored path to view region metrics.
+                </div>
+              </div>
+
+              <!-- Statistics Details Sidebar -->
+              <div class="gis-side-panel">
+                <div class="card-header" style="background-color:var(--slate-900); color:white;">
+                  <span class="card-title" id="gis-region-title" style="color:white;">Dar es Salaam</span>
+                </div>
+                <div class="card-body" style="display:flex; flex-direction:column; gap:16px;">
+                  <div>
+                    <span style="font-size:11px; text-transform:uppercase; color:var(--slate-400); font-weight:600;">Active Projects</span>
+                    <div style="font-size:24px; font-weight:700; color:var(--slate-800);" id="gis-projects-count">12</div>
+                  </div>
+                  <div>
+                    <span style="font-size:11px; text-transform:uppercase; color:var(--slate-400); font-weight:600;">Investment Realized</span>
+                    <div style="font-size:24px; font-weight:700; color:var(--tz-green);" id="gis-investment-total">$370.0M</div>
+                  </div>
+                  <div>
+                    <span style="font-size:11px; text-transform:uppercase; color:var(--slate-400); font-weight:600;">Jobs Created</span>
+                    <div style="font-size:24px; font-weight:700; color:var(--tz-blue);" id="gis-jobs-count">5,400</div>
+                  </div>
+                  <div>
+                    <span style="font-size:11px; text-transform:uppercase; color:var(--slate-400); font-weight:600;">Dominant Sector</span>
+                    <div style="font-size:16px; font-weight:600; color:var(--slate-700);" id="gis-top-sector">Manufacturing</div>
+                  </div>
+                  
+                  <div style="border-top:1px solid var(--slate-200); padding-top:12px; flex:1; overflow-y:auto;">
+                    <span style="font-size:11px; text-transform:uppercase; color:var(--slate-400); font-weight:600; display:block; margin-bottom:8px;">Zone Projects</span>
+                    <div id="gis-region-projects">
+                      <!-- Project sublist loads dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 7: COMMUNICATION CENTRE                       -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-communication" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Investor Relations</div>
+                <h1 class="page-title">Communication Centre</h1>
+                <p class="page-subtitle">Coordinate notifications, broadcast campaigns, and answer direct inquiries</p>
+              </div>
+            </div>
+
+            <div class="comm-layout">
+              <!-- Messaging inbox list -->
+              <div class="comm-sidebar">
+                <div class="comm-list-header">
+                  <span style="font-size:12px; font-weight:600; text-transform:uppercase; color:var(--slate-500);">Inbox Correspondence</span>
+                </div>
+                <ul class="comm-threads" id="comm-inbox-threads">
+                  <!-- Threads load via app.js -->
+                </ul>
+              </div>
+
+              <!-- Message details / composer -->
+              <div class="comm-content">
+                <div class="comm-content-header">
+                  <div>
+                    <h2 class="card-title" id="comm-detail-title">Machinery Port clearance delay - Zone B</h2>
+                    <span style="font-size:12px; color:var(--slate-500);" id="comm-detail-sender">From: Sino-Tanzania Industrial Park</span>
+                  </div>
+                  <span class="badge info">Inquiry</span>
+                </div>
+                
+                <div class="comm-msg-body">
+                  <div class="comm-bubble" id="comm-detail-body">
+                    Dear Commissioner, We are experiencing some challenges with port clearance for our assembly machinery at Dar es Salaam Port (Zone B). We would appreciate TISEZA's intervention as per our investment incentive agreement.
+                  </div>
+                </div>
+
+                <div class="comm-composer">
+                  <textarea id="comm-reply-box" style="width:100%; border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:10px; font-size:13px; outline:none; resize:none;" rows="3" placeholder="Type reply response to investor..."></textarea>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button class="btn btn-primary" id="comm-send-btn">Dispatch Response</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Campaign Builder -->
+            <div class="dashboard-card" style="margin-top:20px;">
+              <div class="card-header">
+                <span class="card-title">Campaign Broadcast Composer</span>
+              </div>
+              <div class="card-body" style="display:flex; flex-direction:column; gap:16px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                  <div class="filter-group">
+                    <label class="filter-label" for="announcement-sector">Target Sector Audience</label>
+                    <select id="announcement-sector" class="filter-select">
+                      <option value="All">All Sectors</option>
+                      <option value="Manufacturing">Manufacturing</option>
+                      <option value="Agriculture">Agriculture & Agro-processing</option>
+                      <option value="Tourism">Tourism & Hospitality</option>
+                      <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+                  </div>
+                  <div class="filter-group">
+                    <label class="filter-label" for="announcement-subject">Email/SMS Subject</label>
+                    <input type="text" id="announcement-subject" class="filter-input" placeholder="e.g., Compliance Deadline Extension">
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="announcement-body">Announcement Body</label>
+                  <textarea id="announcement-body" style="width:100%; min-height:80px; padding:10px; border:1px solid var(--slate-200); border-radius:var(--radius-sm); font-size:13px;" placeholder="Message to dispatch..."></textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button class="btn btn-primary" id="campaign-launch-btn">Launch Broadcast Campaign</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 8: REPORTS                                    -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-reports" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">TISEZA &gt; Report Center</div>
+                <h1 class="page-title">Executive Report Builder</h1>
+                <p class="page-subtitle">Configure custom parameters and compile official PDF/Excel reports</p>
+              </div>
+            </div>
+
+            <div class="report-builder-layout">
+              <!-- Configuration sidebar -->
+              <div class="rb-config">
+                <div class="rb-section">
+                  <span class="rb-section-title">Select Database Fields</span>
+                  <label class="check-item"><input type="checkbox" name="name" checked> Investor Name</label>
+                  <label class="check-item"><input type="checkbox" name="country" checked> Origin Country</label>
+                  <label class="check-item"><input type="checkbox" name="sector" checked> Sector Classification</label>
+                  <label class="check-item"><input type="checkbox" name="region" checked> Regional Location</label>
+                  <label class="check-item"><input type="checkbox" name="committed" checked> Committed Capital</label>
+                  <label class="check-item"><input type="checkbox" name="realized" checked> Realized Capital</label>
+                  <label class="check-item"><input type="checkbox" name="progress" checked> Deployment Progress</label>
+                  <label class="check-item"><input type="checkbox" name="status" checked> Active Status</label>
+                </div>
+                
+                <div class="rb-section">
+                  <span class="rb-section-title">Export Format</span>
+                  <select id="report-format" class="filter-select">
+                    <option value="PDF">Portable Document Format (.pdf)</option>
+                    <option value="Excel">Microsoft Excel Workbook (.xlsx)</option>
+                    <option value="CSV">Comma Separated Values (.csv)</option>
+                    <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+                </div>
+
+                <button class="btn btn-primary" id="report-export-action">Generate and Download</button>
+              </div>
+
+              <!-- Report compilation preview -->
+              <div class="rb-preview">
+                <div class="report-header-preview">
+                  <div class="report-seal">
+                    <div class="logo-icon" style="width:28px; height:28px; font-size:11px;">TZ</div>
+                    <div>
+                      <div style="font-weight:700; font-size:14px; color:var(--slate-800);">UNITED REPUBLIC OF TANZANIA</div>
+                      <div style="font-size:10px; color:var(--slate-500); font-weight:600; letter-spacing:0.5px;">TANZANIA INVESTMENT AUTHORITY (TISEZA)</div>
+                    </div>
+                  </div>
+                  <div class="text-right" style="font-size:11.5px; color:var(--slate-400);">
+                    Date: 19th July 2026<br>
+                    Status: Verified Draft
+                  </div>
+                </div>
+                
+                <div style="font-size:16px; font-weight:700; color:var(--slate-900); margin-bottom:12px;">TIME Investment Realization Report Draft</div>
+                <div style="flex:1; overflow-y:auto;" id="report-preview-table">
+                  <!-- Preview Table updates dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 9: SYSTEM ADMINISTRATION                      -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-admin" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">Settings &gt; Admin Panel</div>
+                <h1 class="page-title">System Administration</h1>
+                <p class="page-subtitle">Audit logs, credentials manager, API configurations, and backup states</p>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dashboard-card col-8">
+                <div class="card-header">
+                  <span class="card-title">Live System Security Audit Log</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Timestamp</th>
+                        <th>User Account</th>
+                        <th>Executed Action</th>
+                        <th>Source IP</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-audit-logs">
+                      <!-- Loaded via app.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="dashboard-card col-4">
+                <div class="card-header">
+                  <span class="card-title">System Configuration</span>
+                </div>
+                <div class="card-body" style="display:flex; flex-direction:column; gap:16px;">
+                  <div>
+                    <span style="font-size:12px; font-weight:600; color:var(--slate-700); display:block; margin-bottom:6px;">External Database Connectors</span>
+                    <button class="btn btn-outline" style="width:100%; text-align:left; justify-content:space-between;" onclick="showToast('API Connection', 'Verified connection status with TRA Tax Portal.', 'success')">
+                      <span>TRA Tax Portal API</span>
+                      <span class="badge success">ONLINE</span>
+                    </button>
+                    <button class="btn btn-outline" style="width:100%; text-align:left; justify-content:space-between; margin-top:8px;" onclick="showToast('API Connection', 'Verified connection status with BRELA registration directory.', 'success')">
+                      <span>BRELA Registry Link</span>
+                      <span class="badge success">ONLINE</span>
+                    </button>
+                  </div>
+
+                  <div style="border-top:1px solid var(--slate-200); padding-top:16px;">
+                    <span style="font-size:12px; font-weight:600; color:var(--slate-700); display:block; margin-bottom:6px;">System State Backups</span>
+                    <button class="btn btn-secondary" style="width:100%;" id="admin-backup-btn">Backup Database Snapshot</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          
+              <div class="dashboard-card col-12" style="margin-top:20px;">
+                <div class="card-header">
+                  <span class="card-title">Enterprise Integrations</span>
+                </div>
+                <div class="card-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px;">
+                  <div class="integration-card">
+                    <div class="integration-header">
+                      <span style="font-weight:600;">Tanzania Electronic Investment Window (TEIW)</span>
+                      <span class="sync-dot online"></span>
+                    </div>
+                    <div class="integration-body">
+                      <span style="font-size:12px; color:var(--slate-500);">Last Sync: 2 mins ago</span>
+                    </div>
+                  </div>
+                  <div class="integration-card">
+                    <div class="integration-header">
+                      <span style="font-weight:600;">One Stop Shop</span>
+                      <span class="sync-dot online"></span>
+                    </div>
+                    <div class="integration-body">
+                      <span style="font-size:12px; color:var(--slate-500);">Last Sync: 15 mins ago</span>
+                    </div>
+                  </div>
+                  <div class="integration-card">
+                    <div class="integration-header">
+                      <span style="font-weight:600;">GePG</span>
+                      <span class="sync-dot offline"></span>
+                    </div>
+                    <div class="integration-body">
+                      <span style="font-size:12px; color:var(--slate-500);">Last Sync: 4 hrs ago (Error)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- SCREEN 10: EXCEL DATA IMPORT                         -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-import" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <div class="page-breadcrumbs">M&amp;E Portal &gt; Import Wizard</div>
+                <h1 class="page-title">Excel Database Upload</h1>
+                <p class="page-subtitle">Batch ingest quarterly investment commits using our validation mapping engine</p>
+              </div>
+            </div>
+
+            <div class="import-wizard">
+              <div class="wizard-stepper">
+                <div class="wizard-step active">
+                  <div class="wizard-number">1</div>
+                  <span>Upload Spreadsheet</span>
+                </div>
+                <div class="wizard-step">
+                  <div class="wizard-number">2</div>
+                  <span>Map Database Fields</span>
+                </div>
+                <div class="wizard-step">
+                  <div class="wizard-number">3</div>
+                  <span>Verify and Validate</span>
+                </div>
+                <div class="wizard-step">
+                  <div class="wizard-number">4</div>
+                  <span>Import Status</span>
+                </div>
+              </div>
+
+              <div class="wizard-content">
+                <!-- STEP 1: Upload -->
+                <div id="step-upload" style="display:flex; flex-direction:column; gap:16px;">
+                  <div class="drag-drop-area" id="drag-drop-area">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:48px;height:48px;color:var(--slate-400);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
+                    <div>
+                      <span style="font-weight:600; font-size:15px; color:var(--slate-800);">Click to browse files or drag and drop spreadsheet here</span>
+                      <p style="font-size:12px; color:var(--slate-500); margin-top:4px;">Supports Microsoft Excel (.xls, .xlsx) up to 24MB</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 2: Field Mapping -->
+                <div id="step-mapping" style="display:none; flex-direction:column; gap:16px;">
+                  <span style="font-size:14px; font-weight:600; color:var(--slate-700);">Map parsed Excel headers to database fields:</span>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="filter-group">
+                      <label class="filter-label">Database Destination</label>
+                      <input type="text" class="filter-input" value="Investor Name" readonly>
+                    </div>
+                    <div class="filter-group">
+                      <label class="filter-label">Excel Source Column</label>
+                      <select class="filter-select">
+                        <option>Header: A (Company Name)</option>
+                        <option>Header: B (Investor Group)</option>
+                        <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+                    </div>
+                    <div class="filter-group">
+                      <label class="filter-label">Capital Committed</label>
+                      <input type="text" class="filter-input" value="committed_usd" readonly>
+                    </div>
+                    <div class="filter-group">
+                      <label class="filter-label">Excel Source Column</label>
+                      <select class="filter-select">
+                        <option>Header: D (Commit USD)</option>
+                        <option>Header: E (Realized TZS)</option>
+                        <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 3: Verification & Previews -->
+                <div id="step-validation" style="display:none; flex-direction:column; gap:16px;">
+                  <span style="font-size:14px; font-weight:600; color:var(--slate-700);">Integrity Validation Check Report</span>
+                  
+                  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
+                    <div style="border:1px solid var(--border-color); padding:12px; border-radius:var(--radius-sm); text-align:center;">
+                      <div style="font-size:24px; font-weight:700; color:var(--tz-green);">320</div>
+                      <span style="font-size:11px; font-weight:600; color:var(--slate-500);">Records Valid</span>
+                    </div>
+                    <div style="border:1px solid var(--border-color); padding:12px; border-radius:var(--radius-sm); text-align:center;">
+                      <div style="font-size:24px; font-weight:700; color:var(--warning);">4</div>
+                      <span style="font-size:11px; font-weight:600; color:var(--slate-500);">Missing Cell Warnings</span>
+                    </div>
+                    <div style="border:1px solid var(--border-color); padding:12px; border-radius:var(--radius-sm); text-align:center;">
+                      <div style="font-size:24px; font-weight:700; color:var(--success);">0</div>
+                      <span style="font-size:11px; font-weight:600; color:var(--slate-500);">Parsing Errors</span>
+                    </div>
+                  </div>
+
+                  <div class="import-preview-table-container">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Company</th><th>Commit USD</th><th>Region</th><th>Verification</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Lake Agro Limited</td><td>$14,500,000</td><td>Mwanza</td><td><span class="badge success">PASS</span></td></tr>
+                        <tr><td>Tanzania Port Logistics</td><td>$85,000,000</td><td>Dar es Salaam</td><td><span class="badge success">PASS</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- STEP 4: Import Status Progress -->
+                <div id="step-completion" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:20px; text-align:center; padding:40px 0;">
+                  <span style="font-size:15px; font-weight:600; color:var(--slate-700);">Writing import records to database ledger...</span>
+                  <div style="width:100%; max-width:300px; height:8px; background:var(--slate-200); border-radius:99px; overflow:hidden;">
+                    <div id="import-progress-bar-fill" style="width:0%; height:100%; background:var(--tz-green); transition: width 0.15s ease;"></div>
+                  </div>
+                  <span id="import-progress-percent" style="font-size:16px; font-weight:700; color:var(--slate-800);">0%</span>
+                </div>
+              </div>
+
+              <div class="wizard-footer">
+                <button class="btn btn-outline" id="import-btn-cancel">Cancel Wizard</button>
+                <div style="display:flex; gap:12px;">
+                  <button class="btn btn-secondary" id="import-btn-prev" style="visibility:hidden;">Previous Step</button>
+                  <button class="btn btn-primary" id="import-btn-next" style="display:none;">Next Step</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+          <!-- ---------------------------------------------------- -->
+          <!-- INVESTOR SCREEN: HOME                                -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-inv-home" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <h1 class="page-title">Welcome back, Sino-Tanzania Industrial Park</h1>
+                <p class="page-subtitle">Here is a summary of your active investments and pending requirements.</p>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+               <div class="dashboard-card col-4">
+                 <div class="card-header"><span class="card-title">Investment Summary</span></div>
+                 <div class="card-body" style="display:flex; flex-direction:column; gap:16px;">
+                    <div>
+                      <span style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Committed Capital</span>
+                      <div style="font-size:24px; font-weight:700;">$120.0M</div>
+                    </div>
+                    <div>
+                      <span style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Realized Capital</span>
+                      <div style="font-size:24px; font-weight:700; color:var(--tz-green);">$95.0M</div>
+                    </div>
+                 </div>
+               </div>
+               
+               <div class="dashboard-card col-8">
+                 <div class="card-header"><span class="card-title">Upcoming Milestones & Notifications</span></div>
+                 <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:var(--warning-light); border-radius:var(--radius-sm); border:1px solid var(--warning);">
+                      <div>
+                        <div style="font-weight:600; font-size:13px; color:var(--slate-800);">Quarterly Progress Report Due</div>
+                        <div style="font-size:11px; color:var(--slate-600);">Please submit your Q3 2026 employment figures.</div>
+                      </div>
+                      <button class="btn btn-secondary" style="font-size:11px; padding:4px 8px;">Submit Now</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:var(--slate-50); border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                      <div>
+                        <div style="font-weight:600; font-size:13px; color:var(--slate-800);">Customs Clearance Notice</div>
+                        <div style="font-size:11px; color:var(--slate-500);">Reply received from Sector Officer John Mushi.</div>
+                      </div>
+                      <button class="btn btn-outline" style="font-size:11px; padding:4px 8px;" onclick="switchTab('inv-comm')">View Inbox</button>
+                    </div>
+                 </div>
+               </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- INVESTOR SCREEN: INVESTMENTS & PROJECTS              -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-inv-investments" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <h1 class="page-title">My Investments</h1>
+                <p class="page-subtitle">Track the realization and progress of your registered projects</p>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+               <div class="dashboard-card col-12">
+                 <div class="card-header"><span class="card-title">Sino-Tanzania Tech Hub</span></div>
+                 <div class="card-body">
+                   <div class="lifecycle-timeline">
+                     <div class="timeline-step completed"><div class="timeline-node">✓</div><div class="timeline-label">Registered</div></div>
+                     <div class="timeline-step completed"><div class="timeline-node">✓</div><div class="timeline-label">Approved</div></div>
+                     <div class="timeline-step active"><div class="timeline-node">3</div><div class="timeline-label">Civil Work</div></div>
+                     <div class="timeline-step"><div class="timeline-node">4</div><div class="timeline-label">Operational</div></div>
+                     <div class="timeline-step"><div class="timeline-node">5</div><div class="timeline-label">Expansion</div></div>
+                   </div>
+                   
+                   <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-top:40px;">
+                     <div style="padding:16px; border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                       <span style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Project Budget</span>
+                       <div style="font-size:20px; font-weight:700;">$45,000,000</div>
+                     </div>
+                     <div style="padding:16px; border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                       <span style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Realized Output</span>
+                       <div style="font-size:20px; font-weight:700; color:var(--tz-green);">$38,000,000</div>
+                     </div>
+                     <div style="padding:16px; border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                       <span style="font-size:11px; text-transform:uppercase; color:var(--slate-500); font-weight:600;">Progress</span>
+                       <div style="font-size:20px; font-weight:700; color:var(--tz-blue);">84%</div>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+            </div>
+          </div>
+
+          <div id="screen-inv-projects" class="page-container">
+            <!-- Alias for My Investments in prototype -->
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- INVESTOR SCREEN: DOCUMENTS                           -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-inv-documents" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <h1 class="page-title">Official Documents & Certificates</h1>
+                <p class="page-subtitle">Secure repository for your permits, titles, and compliance letters</p>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Document Name</th><th>Type</th><th>Issue Date</th><th>Status</th><th>Action</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Certificate of Incentives (TIC-0012)</td>
+                      <td>Certificate</td>
+                      <td>May 10, 2025</td>
+                      <td><span class="badge success">Active</span></td>
+                      <td><button class="btn btn-outline" style="padding:2px 8px; font-size:11px;">Download PDF</button></td>
+                    </tr>
+                    <tr>
+                      <td>Environmental Impact Clearance</td>
+                      <td>Permit</td>
+                      <td>Aug 14, 2025</td>
+                      <td><span class="badge success">Active</span></td>
+                      <td><button class="btn btn-outline" style="padding:2px 8px; font-size:11px;">Download PDF</button></td>
+                    </tr>
+                    <tr>
+                      <td>Land Title Deed (Zone B)</td>
+                      <td>Legal</td>
+                      <td>-</td>
+                      <td><span class="badge warning">Pending</span></td>
+                      <td><span style="font-size:11px; color:var(--slate-400);">Processing</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------------------------------------- -->
+          <!-- INVESTOR SCREEN: COMMUNICATIONS                      -->
+          <!-- ---------------------------------------------------- -->
+          <div id="screen-inv-comm" class="page-container">
+            <div class="page-title-area">
+              <div>
+                <h1 class="page-title">Communications & Notices</h1>
+                <p class="page-subtitle">Direct line to your assigned TISEZA Sector and M&E Officers</p>
+              </div>
+            </div>
+            <div class="comm-layout">
+              <div class="comm-sidebar">
+                <div class="comm-list-header"><span style="font-size:12px; font-weight:600; text-transform:uppercase;">Inbox</span></div>
+                <ul class="comm-threads">
+                  <li class="comm-thread-item active">
+                    <div class="comm-thread-header"><span class="comm-thread-sender">John Mushi (Sector Officer)</span><span class="comm-thread-date">Today</span></div>
+                    <div class="comm-thread-subject">Re: Customs clearance delay</div>
+                    <div class="comm-thread-excerpt">We have contacted the port authority regarding...</div>
+                  </li>
+                  <li class="comm-thread-item">
+                    <div class="comm-thread-header"><span class="comm-thread-sender">System Notice</span><span class="comm-thread-date">Jul 12</span></div>
+                    <div class="comm-thread-subject">Compliance Report Reminder</div>
+                    <div class="comm-thread-excerpt">This is an automated reminder to submit...</div>
+                  </li>
+                </ul>
+              </div>
+              <div class="comm-content">
+                <div class="comm-content-header">
+                  <div>
+                    <h2 class="card-title">Re: Customs clearance delay - Zone B</h2>
+                    <span style="font-size:12px; color:var(--slate-500);">From: John Mushi</span>
+                  </div>
+                </div>
+                <div class="comm-msg-body">
+                  <div class="comm-bubble">
+                    Dear Mr. Chang, <br><br>We have contacted the port authority regarding the machinery in Zone B. They have expedited the process under the TIC investment fast-track protocol. Please expect clearance within 48 hours. <br><br>Regards, <br>John Mushi
+                  </div>
+                </div>
+                <div class="comm-composer">
+                  <textarea style="width:100%; border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:10px; font-size:13px; outline:none; resize:none;" rows="3" placeholder="Reply to officer..."></textarea>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button class="btn btn-primary">Send Message</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Placeholders for others -->
+          <div id="screen-inv-profile" class="page-container">
+            <div class="page-title-area"><div><h1 class="page-title">Company Profile</h1><p>Manage your authorized users and company details.</p></div></div>
+            <div class="dashboard-card"><div class="card-body">Future Placeholder for Profile Management</div></div>
+          </div>
+          <div id="screen-inv-support" class="page-container">
+            <div class="page-title-area"><div><h1 class="page-title">Support & Service Requests</h1><p>Submit tickets for physical infrastructure issues.</p></div></div>
+            <div class="dashboard-card"><div class="card-body">Future Placeholder for Helpdesk</div></div>
+          </div>
+
+
+        </main>
+      </div>
+  </div>
+
+  <!-- Detail Drawer Slide-Out -->
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+  <div class="drawer" id="detail-drawer" role="dialog" aria-labelledby="drawer-title" aria-modal="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-title">Details Pane</h2>
+      <button class="icon-button" id="close-drawer-btn" aria-label="Close details pane">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body-content">
+      <!-- Populated dynamically via JS -->
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('close-drawer-btn').click()">Close Details</button>
+    </div>
+  </div>
+
+  <!-- Modal Dialog: Register New Project -->
+  <div class="modal-overlay" id="quick-modal-overlay" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-box">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="modal-title">Register Project File</h2>
+        <button class="icon-button" id="quick-modal-close" aria-label="Close dialog">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form onsubmit="submitQuickProject(event)">
+        <div class="drawer-body">
+          <div class="filter-group">
+            <label class="filter-label" for="new-project-title">Project Name</label>
+            <input type="text" id="new-project-title" class="filter-input" placeholder="e.g., Cashew Nut Processing Plant" required>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="new-project-sector">Sector Category</label>
+            <select id="new-project-sector" class="filter-select">
+              <option value="Manufacturing">Manufacturing</option>
+              <option value="Agriculture">Agriculture & Agro-processing</option>
+              <option value="Tourism">Tourism & Hospitality</option>
+              <option value="Energy">Energy & Infrastructure</option>
+              <option value="Mining">Mining</option>
+              <option value="investor">7. Investor (Self-Service)</option>
+        </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="new-project-investor">Registered Investor</label>
+            <input type="text" id="new-project-investor" class="filter-input" placeholder="e.g., Kilombero Sugar Ltd" required>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('quick-modal-close').click()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Commit Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
