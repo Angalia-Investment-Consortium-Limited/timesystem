@@ -22,7 +22,8 @@ import {
   Bell,
   ShieldAlert,
   Gauge,
-  HeartPulse
+  HeartPulse,
+  PieChart
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNotification, useSettings } from "../../hooks";
@@ -44,6 +45,7 @@ const navItems = [
   { path: "/dev/settings", label: "Settings Viewer", icon: Settings },
   { path: "/dev/offline", label: "Offline Tools", icon: WifiOff },
   { path: "/dev/monitoring", label: "Monitoring Tools", icon: Activity },
+  { path: "/dev/analytics/seeder", label: "Analytics Seeder", icon: PieChart },
 ];
 
 export const DeveloperLayout = () => {

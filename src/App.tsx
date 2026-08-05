@@ -61,8 +61,21 @@ import { NotificationCenter } from "./features/notifications/NotificationCenter"
 import { MonitoringWorkspace } from "./features/monitoring/MonitoringWorkspace";
 import { RegionalIntelligence } from "./features/dashboard/RegionalIntelligence";
 import { SectorIntelligence } from "./features/dashboard/SectorIntelligence";
+import { DistrictIntelligence } from "./features/dashboard/DistrictIntelligence";
+import { GeographicIntelligence } from "./features/dashboard/GeographicIntelligence";
+import { InvestorIntelligence } from "./features/dashboard/InvestorIntelligence";
+import { Benchmarking } from "./features/dashboard/Benchmarking";
+import { NationalAnalyticsCenter } from "./features/dashboard/NationalAnalyticsCenter";
+import { ExecutiveScorecards } from "./features/dashboard/ExecutiveScorecards";
+import { DashboardBuilder } from "./features/dashboard/DashboardBuilder";
 import { MonitoringReports } from "./features/reports/MonitoringReports";
 import { MonitoringTools } from "./features/developer/monitoring/MonitoringTools";
+import { AnalyticsSeeder } from "./features/developer/analytics/AnalyticsSeeder";
+import { GisSeeder } from "./features/developer/analytics/GisSeeder";
+import { Simulators as AnalyticsSimulators } from "./features/developer/analytics/Simulators";
+import { PerformanceInspector } from "./features/developer/analytics/PerformanceInspector";
+import { LineChart } from "./components/charts/LineChart";
+import { BarChart } from "./components/charts/BarChart";
 
 const InvestorDashboard = () => (
   <div className="space-y-6">
@@ -84,6 +97,20 @@ const InvestorDashboard = () => (
         <h3 className="text-sm font-medium text-slate-500">Unread Messages</h3>
         <p className="text-2xl font-bold text-primary mt-2">3</p>
       </div>
+    </div>
+    
+    <div className="grid gap-6 md:grid-cols-2 mt-6">
+      <LineChart 
+        title="Investment Progress (YTD)"
+        xAxisData={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
+        series={[{ name: 'Capital Injected', data: [1.2, 2.5, 3.8, 4.2, 5.0, 6.5], smooth: true }]}
+      />
+      <BarChart 
+        title="Regional Benchmark"
+        horizontal
+        xAxisData={['Your Portfolio', 'Regional Avg']}
+        series={[{ name: 'Realization %', data: [45, 32] }]}
+      />
     </div>
   </div>
 );
@@ -111,13 +138,20 @@ function App() {
           <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
             <Route element={<InternalLayout />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/dashboard/national" element={<NationalAnalyticsCenter />} />
+              <Route path="/admin/dashboard/executive" element={<ExecutiveScorecards />} />
+              <Route path="/admin/dashboard/builder" element={<DashboardBuilder />} />
+              <Route path="/admin/dashboard/geographic" element={<GeographicIntelligence />} />
               <Route path="/admin/dashboard/regional" element={<RegionalIntelligence />} />
+              <Route path="/admin/dashboard/district" element={<DistrictIntelligence />} />
               <Route path="/admin/dashboard/sector" element={<SectorIntelligence />} />
+              <Route path="/admin/dashboard/investor" element={<InvestorIntelligence />} />
+              <Route path="/admin/dashboard/benchmark" element={<Benchmarking />} />
               <Route path="/admin/monitoring" element={<MonitoringWorkspace />} />
               <Route path="/admin/reports/monitoring" element={<MonitoringReports />} />
               <Route path="/admin/projects" element={<ProjectDirectory />} />
               <Route path="/admin/projects/:id" element={<ProjectProfile />} />
-              <Route path="/admin/gis" element={<div className="p-8"><h1 className="text-2xl font-bold">GIS Mapping Placeholder</h1></div>} />
+              <Route path="/admin/gis" element={<GeographicIntelligence />} />
               <Route path="/admin/investors" element={<InvestorDirectory />} />
               <Route path="/admin/investors/:id" element={<InvestorProfile />} />
               <Route path="/admin/users" element={<UserManagement />} />
@@ -178,6 +212,10 @@ function App() {
               <Route path="settings" element={<SettingsManager />} />
               <Route path="offline" element={<OfflineSimulator />} />
               <Route path="monitoring" element={<MonitoringTools />} />
+              <Route path="analytics/seeder" element={<AnalyticsSeeder />} />
+              <Route path="analytics/gis" element={<GisSeeder />} />
+              <Route path="analytics/simulators" element={<AnalyticsSimulators />} />
+              <Route path="analytics/inspector" element={<PerformanceInspector />} />
               <Route path="components" element={<ComponentLibrary />} />
               <Route path="theme" element={<ThemePlayground />} />
               <Route path="routes" element={<RouteInspector />} />

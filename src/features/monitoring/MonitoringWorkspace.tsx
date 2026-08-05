@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
-import { Activity, Calendar, AlertTriangle, CheckSquare, Plus, FileText, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Activity, Calendar, AlertTriangle, CheckSquare, Plus, FileText, ChevronRight, Clock, Users, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { projectRepo } from "../../services/repositories/projectRepository";
 import { monitoringRecordRepository, milestoneRepository, riskRegisterRepository, projectHealthRepository } from "../../services/repositories/monitoringRepository";
 import { Project, MonitoringRecord, Milestone, RiskRegister, ProjectHealth } from "../../types";
+import { Badge } from "@/components/ui/badge";
 
 export const MonitoringWorkspace = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -13,6 +14,9 @@ export const MonitoringWorkspace = () => {
   const [activeRecordsCount, setActiveRecordsCount] = useState(0);
   const [upcomingMilestones, setUpcomingMilestones] = useState(0);
   const [criticalRisks, setCriticalRisks] = useState(0);
+  
+  const [recentReports, setRecentReports] = useState<MonitoringRecord[]>([]);
+  const [highRiskProjects, setHighRiskProjects] = useState<string[]>([]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -26,12 +30,14 @@ export const MonitoringWorkspace = () => {
 
       const records = await monitoringRecordRepository.getAll();
       setActiveRecordsCount(records.filter(r => r.workflowState !== 'published').length);
+      setRecentReports(records.sort((a, b) => new Date(b.monitoringDate).getTime() - new Date(a.monitoringDate).getTime()).slice(0, 5));
 
       const milestones = await milestoneRepository.getAll();
       setUpcomingMilestones(milestones.filter(m => m.status === 'pending' || m.status === 'in_progress').length);
 
       const risks = await riskRegisterRepository.getAll();
       setCriticalRisks(risks.filter(r => r.severity === 'critical' && r.status !== 'closed').length);
+      setHighRiskProjects(risks.filter(r => r.severity === 'critical').map(r => r.projectId));
     };
     loadData();
   }, []);
@@ -134,6 +140,52 @@ export const MonitoringWorkspace = () => {
           </div>
         </CardContent>
       </Card>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Clock className="w-5 h-5 text-indigo-500" /> Recent Monitoring Reports</CardTitle>
+            <CardDescription>Latest published and pending reports</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {recentReports.map(report => (
+                <div key={report.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                  <div>
+                    <p className="font-medium text-sm">{projects.find(p => p.id === report.projectId)?.projectName || 'Unknown Project'}</p>
+                    <p className="text-xs text-slate-500">By {report.officerName} on {new Date(report.monitoringDate).toLocaleDateString()}</p>
+                  </div>
+                  <Badge variant={report.workflowState === 'published' ? 'default' : 'outline'}>{report.workflowState}</Badge>
+                </div>
+              ))}
+              {recentReports.length === 0 && <p className="text-sm text-slate-500 text-center py-4">No recent reports found.</p>}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><ShieldAlert className="w-5 h-5 text-red-500" /> High-Risk Projects</CardTitle>
+            <CardDescription>Projects requiring immediate attention</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {projects.filter(p => highRiskProjects.includes(p.id!)).slice(0, 5).map(project => (
+                <div key={project.id} className="flex items-center justify-between p-3 border-l-4 border-red-500 bg-red-50 dark:bg-red-900/10 rounded-r-lg">
+                  <div>
+                    <p className="font-medium text-sm text-red-900 dark:text-red-100">{project.projectName}</p>
+                    <p className="text-xs text-red-700 dark:text-red-300">Multiple critical risks identified</p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-red-400" />
+                </div>
+              ))}
+              {projects.filter(p => highRiskProjects.includes(p.id!)).length === 0 && (
+                <p className="text-sm text-slate-500 text-center py-4">No high-risk projects currently.</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

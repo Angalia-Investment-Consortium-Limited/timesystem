@@ -16,6 +16,10 @@ import { RegionalWorkspace } from "./workspaces/RegionalWorkspace";
 import { SectorWorkspace } from "./workspaces/SectorWorkspace";
 import { CommunicationsWorkspace } from "./workspaces/CommunicationsWorkspace";
 import { ICTWorkspace } from "./workspaces/ICTWorkspace";
+import { LineChart } from "../../components/charts/LineChart";
+import { PieChart } from "../../components/charts/PieChart";
+import { analyticsEngine } from "../../services/analytics/analyticsEngine";
+
 
 export const AdminDashboard = () => {
   const { investors, isLoading: loadingInvestors } = useInvestors();
@@ -29,6 +33,7 @@ export const AdminDashboard = () => {
   const [kpis, setKpis] = useState<KPI[]>([]);
   const [alerts, setAlerts] = useState<ExecutiveAlert[]>([]);
   const [healthScores, setHealthScores] = useState<ProjectHealth[]>([]);
+  const [trends, setTrends] = useState<any[]>([]);
   
   useEffect(() => {
     const loadMonitoringData = async () => {
@@ -38,6 +43,9 @@ export const AdminDashboard = () => {
       setAlerts(allAlerts.filter(a => !a.isRead).slice(0, 5));
       const allHealth = await projectHealthRepository.getAll();
       setHealthScores(allHealth);
+      
+      const tr = await analyticsEngine.getHistoricalTrends('monthly');
+      setTrends(tr);
     };
     loadMonitoringData();
   }, []);
@@ -231,6 +239,21 @@ export const AdminDashboard = () => {
             </div>
           </CardContent>
         </Card>
+      </div>
+      
+      <div className="grid gap-4 md:grid-cols-2">
+        <LineChart 
+          title="National Investment Realization" 
+          xAxisData={trends.map(t => t.period)} 
+          series={[{ name: 'Realized Capital', data: trends.map(t => t.capitalInvested), smooth: true, areaStyle: true }]} 
+        />
+        <PieChart 
+          title="FDI vs Domestic (Mock)"
+          data={[
+            { name: 'Foreign Direct Investment', value: totalCommitment * 0.75 },
+            { name: 'Domestic Investment', value: totalCommitment * 0.25 }
+          ]}
+        />
       </div>
     </div>
   );

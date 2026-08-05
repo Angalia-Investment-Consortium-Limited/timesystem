@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, TrendingUp, CheckCircle, Clock } from "lucide-react";
+import { BarChart } from "../../../components/charts/BarChart";
+import { PieChart } from "../../../components/charts/PieChart";
 
 export const SectorWorkspace = () => {
   return (
@@ -46,6 +48,25 @@ export const SectorWorkspace = () => {
             <div className="text-2xl font-bold text-slate-900">4</div>
           </CardContent>
         </Card>
+      </div>
+      
+      <div className="grid gap-6 md:grid-cols-2">
+        <BarChart 
+          title="Top 5 Projects by Capital"
+          xAxisData={['Proj A', 'Proj B', 'Proj C', 'Proj D', 'Proj E']}
+          series={[{ name: 'Capital', data: [50, 42, 35, 28, 15] }]}
+          height={400}
+        />
+        <PieChart 
+          title="Compliance Status"
+          donut
+          data={[
+            { name: 'Compliant', value: 38 },
+            { name: 'Pending Review', value: 4 },
+            { name: 'Non-Compliant', value: 0 }
+          ]}
+          height={400}
+        />
       </div>
     </div>
   );

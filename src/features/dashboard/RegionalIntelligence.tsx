@@ -6,6 +6,8 @@ import { KPI, ProjectHealth } from "../../types";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
 import { Map, TrendingUp, AlertTriangle } from "lucide-react";
 import { Progress } from "../../components/ui/progress";
+import { BarChart } from "../../components/charts/BarChart";
+import { analyticsEngine } from "../../services/analytics/analyticsEngine";
 
 export const RegionalIntelligence = () => {
   const { items: regions, isLoading: loadingRegions } = useMasterData("regions");
@@ -13,6 +15,7 @@ export const RegionalIntelligence = () => {
   
   const [kpis, setKpis] = useState<KPI[]>([]);
   const [healthScores, setHealthScores] = useState<ProjectHealth[]>([]);
+  const [regionPerformance, setRegionPerformance] = useState<any[]>([]);
   
   useEffect(() => {
     const loadMonitoringData = async () => {
@@ -20,6 +23,9 @@ export const RegionalIntelligence = () => {
       setKpis(allKpis);
       const allHealth = await projectHealthRepository.getAll();
       setHealthScores(allHealth);
+      
+      const rp = await analyticsEngine.getPerformanceByRegion();
+      setRegionPerformance(rp);
     };
     loadMonitoringData();
   }, []);
@@ -33,6 +39,14 @@ export const RegionalIntelligence = () => {
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Regional Intelligence</h1>
         <p className="text-slate-500 mt-2">Geographic distribution and performance of investments.</p>
+      </div>
+
+      <div className="bg-white p-4 rounded-xl border mb-6">
+        <BarChart 
+          title="Investment Realization by Region" 
+          xAxisData={regionPerformance.map(rp => rp.regionName)} 
+          series={[{ name: 'Realization', data: regionPerformance.map(rp => rp.realization) }]} 
+        />
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

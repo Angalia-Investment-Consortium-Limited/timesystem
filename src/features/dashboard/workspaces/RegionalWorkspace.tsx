@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Map, AlertCircle, Building2, Calendar } from "lucide-react";
+import { MapChart } from "../../../components/charts/MapChart";
+import { LineChart } from "../../../components/charts/LineChart";
 
 export const RegionalWorkspace = () => {
   return (
@@ -49,6 +51,16 @@ export const RegionalWorkspace = () => {
             <div className="text-2xl font-bold text-slate-900">6</div>
           </CardContent>
         </Card>
+      </div>
+      
+      <div className="grid gap-6 md:grid-cols-2">
+        <MapChart title="Regional Hotspots" height={400} />
+        <LineChart 
+          title="Monitoring Trends"
+          xAxisData={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
+          series={[{ name: 'Visits', data: [12, 18, 15, 22, 28, 25] }]}
+          height={400}
+        />
       </div>
     </div>
   );
