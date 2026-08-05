@@ -57,6 +57,55 @@ export const UserSwitcher = () => {
       firstName: "Acme",
       lastName: "Corp",
       roleName: "Investor"
+    },
+    {
+      label: "Small Investor",
+      email: "small@investor.com",
+      firstName: "Jane",
+      lastName: "Smith",
+      roleName: "Investor"
+    },
+    {
+      label: "Large Investor",
+      email: "large@investor.com",
+      firstName: "Mega",
+      lastName: "Corp",
+      roleName: "Investor"
+    },
+    {
+      label: "Foreign Investor",
+      email: "foreign@investor.com",
+      firstName: "Global",
+      lastName: "Inc",
+      roleName: "Investor"
+    },
+    {
+      label: "Domestic Investor",
+      email: "domestic@investor.com",
+      firstName: "Local",
+      lastName: "Ltd",
+      roleName: "Investor"
+    },
+    {
+      label: "Inactive Investor",
+      email: "inactive@investor.com",
+      firstName: "Dormant",
+      lastName: "Co",
+      roleName: "Investor"
+    },
+    {
+      label: "Multi-Project Investor",
+      email: "multi@investor.com",
+      firstName: "Diversified",
+      lastName: "Group",
+      roleName: "Investor"
+    },
+    {
+      label: "Compliance Issues Investor",
+      email: "issues@investor.com",
+      firstName: "Warning",
+      lastName: "Ltd",
+      roleName: "Investor"
     }
   ];
 

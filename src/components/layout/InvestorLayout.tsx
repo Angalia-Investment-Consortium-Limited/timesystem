@@ -20,6 +20,7 @@ export const InvestorLayout = () => {
     { icon: Building, label: "My Projects", href: "/investor/projects" },
     { icon: FileText, label: "Compliance & Docs", href: "/investor/compliance" },
     { icon: MessageSquare, label: "Messages", href: "/investor/messages" },
+    { icon: FileText, label: "Service Requests", href: "/investor/service-requests" },
     { icon: Settings, label: "Company Profile", href: "/investor/profile" },
   ];
 

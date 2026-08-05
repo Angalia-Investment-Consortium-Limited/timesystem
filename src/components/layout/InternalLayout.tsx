@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Outlet, useNavigate, Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, Users, FolderKanban, Settings, LogOut, Bell, Search, Map, Menu, X, Database, Upload, Wand2 } from "lucide-react";
+import { LayoutDashboard, Users, FolderKanban, Settings, LogOut, Bell, Search, Map, Menu, X, Database, Upload, Wand2, Activity } from "lucide-react";
 
 export const InternalLayout = () => {
   const { user, userProfile, roles, hasPermission, logout } = useAuth();
@@ -23,9 +23,17 @@ export const InternalLayout = () => {
   if (hasPermission("Projects", "view")) {
     navItems.push({ icon: FolderKanban, label: "Projects", href: "/admin/projects" });
     navItems.push({ icon: Map, label: "GIS Mapping", href: "/admin/gis" });
+    navItems.push({ icon: Activity, label: "Monitoring", href: "/admin/monitoring" });
   }
   if (hasPermission("Investors", "view")) {
     navItems.push({ icon: Users, label: "Investors", href: "/admin/investors" });
+  }
+  // Sprint 5 Additions
+  if (hasPermission("Projects", "view")) { // Or a specific permission
+    navItems.push({ icon: Bell, label: "Communications", href: "/admin/communications" });
+    navItems.push({ icon: FolderKanban, label: "Documents", href: "/admin/documents" });
+    navItems.push({ icon: Activity, label: "Compliance", href: "/admin/compliance" });
+    navItems.push({ icon: LayoutDashboard, label: "Reports", href: "/admin/reports" });
   }
   if (hasPermission("Administration", "view")) {
     navItems.push({ icon: Users, label: "User Management", href: "/admin/users" });

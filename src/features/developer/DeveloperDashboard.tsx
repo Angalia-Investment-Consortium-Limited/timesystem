@@ -16,7 +16,7 @@ export const DeveloperDashboard = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-cyan-600 dark:text-cyan-400">Developer Dashboard</h1>
-        <p className="text-slate-400 dark:text-slate-500 mt-2">Sprint 2.6 — Developer & Operations Console Extension</p>
+        <p className="text-slate-400 dark:text-slate-500 mt-2">Sprint 4.2 — Investor Portal Extension</p>
       </div>
 
       {/* Top Level Platform Metrics */}
@@ -62,7 +62,7 @@ export const DeveloperDashboard = () => {
             <GitBranch className="h-4 w-4 text-purple-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-500">Sprint 2.6</div>
+            <div className="text-2xl font-bold text-purple-500">Sprint 4.2</div>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">Commit: a1b2c3d4 (Mock)</p>
           </CardContent>
         </Card>
@@ -140,7 +140,7 @@ export const DeveloperDashboard = () => {
         </Card>
       </div>
 
-      {/* Sprint 2.7 Identity Tools */}
+      {/* Sprint Identity Tools */}
       <div className="grid gap-6 md:grid-cols-2 mt-6">
         <UserSwitcher />
         <IdentitySeeder />

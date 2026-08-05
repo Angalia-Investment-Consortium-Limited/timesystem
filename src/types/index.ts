@@ -1,10 +1,17 @@
 export * from "./base";
-export * from "./monitoring";
-export * from "./project";
+export * from "./identity";
 export * from "./masterData";
 export * from "./investor";
-export * from "./document";
+export * from "./project";
 export * from "./activity";
+export * from "./monitoring";
+export * from "./document";
+export * from "./communication";
+export * from "./compliance";
+export * from "./task";
+export * from "./meeting";
+export * from "./report";
+export * from "./serviceRequest";
 
 // Explicit exports from enterprise to resolve duplicate symbols
 export {

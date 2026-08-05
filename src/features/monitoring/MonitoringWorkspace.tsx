@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Activity, Calendar, AlertTriangle, CheckSquare, Plus, FileText, ChevronRight, Clock, Users, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { projectRepo } from "../../services/repositories/projectRepository";
 import { monitoringRecordRepository, milestoneRepository, riskRegisterRepository, projectHealthRepository } from "../../services/repositories/monitoringRepository";
 import { Project, MonitoringRecord, Milestone, RiskRegister, ProjectHealth } from "../../types";
 import { Badge } from "@/components/ui/badge";
 
 export const MonitoringWorkspace = () => {
+  const navigate = useNavigate();
   const [projects, setProjects] = useState<Project[]>([]);
   const [healthScores, setHealthScores] = useState<Record<string, ProjectHealth>>({});
   
@@ -61,10 +64,37 @@ export const MonitoringWorkspace = () => {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Monitoring Workspace</h1>
           <p className="text-slate-500 mt-2">Manage monitoring records, milestones, and risks.</p>
         </div>
-        <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
-          <Plus className="w-4 h-4 mr-2" />
-          New Monitoring Record
-        </button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
+              <Plus className="w-4 h-4 mr-2" />
+              New Monitoring Record
+            </button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md bg-white dark:bg-slate-900">
+            <DialogHeader>
+              <DialogTitle>Select Project</DialogTitle>
+              <DialogDescription>
+                Choose a project to add a new monitoring record.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="max-h-[300px] overflow-y-auto space-y-2 mt-4 pr-2">
+              {projects.map((project) => (
+                <div 
+                  key={project.id}
+                  onClick={() => navigate(`/admin/projects/${project.id}?tab=monitoring`)}
+                  className="p-3 border rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer flex justify-between items-center transition-colors"
+                >
+                  <div className="flex flex-col">
+                    <span className="font-medium text-sm text-slate-900 dark:text-slate-100">{project.projectName}</span>
+                    <span className="text-xs text-slate-500">{project.projectCode}</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-slate-400" />
+                </div>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Metrics Row */}
@@ -123,7 +153,11 @@ export const MonitoringWorkspace = () => {
         <CardContent>
           <div className="space-y-4">
             {projects.map(project => (
-              <div key={project.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <div 
+                key={project.id} 
+                onClick={() => navigate(`/admin/projects/${project.id}`)}
+                className="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
                 <div className="flex flex-col gap-1">
                   <span className="font-medium text-slate-900 dark:text-slate-100">{project.projectName}</span>
                   <span className="text-sm text-slate-500">{project.sectorName} • {project.regionName}</span>
@@ -150,7 +184,11 @@ export const MonitoringWorkspace = () => {
           <CardContent>
             <div className="space-y-4">
               {recentReports.map(report => (
-                <div key={report.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                <div 
+                  key={report.id} 
+                  onClick={() => navigate(`/admin/projects/${report.projectId}`)}
+                  className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                >
                   <div>
                     <p className="font-medium text-sm">{projects.find(p => p.id === report.projectId)?.projectName || 'Unknown Project'}</p>
                     <p className="text-xs text-slate-500">By {report.officerName} on {new Date(report.monitoringDate).toLocaleDateString()}</p>
@@ -171,7 +209,11 @@ export const MonitoringWorkspace = () => {
           <CardContent>
             <div className="space-y-4">
               {projects.filter(p => highRiskProjects.includes(p.id!)).slice(0, 5).map(project => (
-                <div key={project.id} className="flex items-center justify-between p-3 border-l-4 border-red-500 bg-red-50 dark:bg-red-900/10 rounded-r-lg">
+                <div 
+                  key={project.id} 
+                  onClick={() => navigate(`/admin/projects/${project.id}`)}
+                  className="flex items-center justify-between p-3 border-l-4 border-red-500 bg-red-50 dark:bg-red-900/10 rounded-r-lg cursor-pointer hover:bg-red-100 dark:hover:bg-red-900/20 transition-colors"
+                >
                   <div>
                     <p className="font-medium text-sm text-red-900 dark:text-red-100">{project.projectName}</p>
                     <p className="text-xs text-red-700 dark:text-red-300">Multiple critical risks identified</p>

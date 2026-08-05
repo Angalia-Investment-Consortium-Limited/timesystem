@@ -41,11 +41,14 @@ const navItems = [
   { path: "/dev/audit", label: "Audit Inspector", icon: ShieldAlert },
   { path: "/dev/performance", label: "Performance", icon: Gauge },
   { path: "/dev/health", label: "System Health", icon: HeartPulse },
+  { path: "/dev/portal-health", label: "Portal Health", icon: Activity },
   { path: "/dev/docs", label: "Documentation", icon: BookOpen },
   { path: "/dev/settings", label: "Settings Viewer", icon: Settings },
   { path: "/dev/offline", label: "Offline Tools", icon: WifiOff },
   { path: "/dev/monitoring", label: "Monitoring Tools", icon: Activity },
   { path: "/dev/analytics/seeder", label: "Analytics Seeder", icon: PieChart },
+  { path: "/dev/investor-seeder", label: "Investor Seeder", icon: Database },
+  { path: "/dev/sprint5-seeders", label: "Sprint 5 Seeders", icon: Activity },
 ];
 
 export const DeveloperLayout = () => {

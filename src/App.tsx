@@ -30,6 +30,9 @@ import { AuditLogInspector } from "./features/developer/AuditLogInspector";
 import { PerformanceMonitor } from "./features/developer/PerformanceMonitor";
 import { SystemHealth as DevSystemHealth } from "./features/developer/SystemHealth";
 import { OfflineSimulator } from "./features/developer/OfflineSimulator";
+import { PortalHealthDashboard } from "./features/developer/PortalHealthDashboard";
+import { InvestorPortalSeeder } from "./features/developer/InvestorPortalSeeder";
+import { Sprint5Seeders } from "./features/developer/Sprint5Seeders";
 import { ProtectedRoute } from "./components/layout/ProtectedRoute";
 import { InternalLayout } from "./components/layout/InternalLayout";
 import { InvestorLayout } from "./components/layout/InvestorLayout";
@@ -69,51 +72,24 @@ import { NationalAnalyticsCenter } from "./features/dashboard/NationalAnalyticsC
 import { ExecutiveScorecards } from "./features/dashboard/ExecutiveScorecards";
 import { DashboardBuilder } from "./features/dashboard/DashboardBuilder";
 import { MonitoringReports } from "./features/reports/MonitoringReports";
+import { ReportingCenter } from "./features/reports/ReportingCenter";
+import { CommunicationCenter } from "./features/communications/CommunicationCenter";
+import { EnterpriseDocumentManager } from "./features/documents/EnterpriseDocumentManager";
+import { ComplianceCenter } from "./features/compliance/ComplianceCenter";
 import { MonitoringTools } from "./features/developer/monitoring/MonitoringTools";
 import { AnalyticsSeeder } from "./features/developer/analytics/AnalyticsSeeder";
 import { GisSeeder } from "./features/developer/analytics/GisSeeder";
 import { Simulators as AnalyticsSimulators } from "./features/developer/analytics/Simulators";
 import { PerformanceInspector } from "./features/developer/analytics/PerformanceInspector";
-import { LineChart } from "./components/charts/LineChart";
-import { BarChart } from "./components/charts/BarChart";
-
-const InvestorDashboard = () => (
-  <div className="space-y-6">
-    <div>
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">My Dashboard</h1>
-      <p className="text-slate-500 mt-2">Overview of your registered projects and compliance status.</p>
-    </div>
-    
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 className="text-sm font-medium text-slate-500">Active Projects</h3>
-        <p className="text-2xl font-bold text-secondary mt-2">2</p>
-      </div>
-      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 className="text-sm font-medium text-slate-500">Pending Requirements</h3>
-        <p className="text-2xl font-bold text-amber-500 mt-2">1</p>
-      </div>
-      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 className="text-sm font-medium text-slate-500">Unread Messages</h3>
-        <p className="text-2xl font-bold text-primary mt-2">3</p>
-      </div>
-    </div>
-    
-    <div className="grid gap-6 md:grid-cols-2 mt-6">
-      <LineChart 
-        title="Investment Progress (YTD)"
-        xAxisData={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
-        series={[{ name: 'Capital Injected', data: [1.2, 2.5, 3.8, 4.2, 5.0, 6.5], smooth: true }]}
-      />
-      <BarChart 
-        title="Regional Benchmark"
-        horizontal
-        xAxisData={['Your Portfolio', 'Regional Avg']}
-        series={[{ name: 'Realization %', data: [45, 32] }]}
-      />
-    </div>
-  </div>
-);
+import { InvestorDashboard } from "./features/investor-portal/InvestorDashboard";
+import { CompanyProfile } from "./features/investor-portal/CompanyProfile";
+import { ComplianceDashboard } from "./features/investor-portal/ComplianceDashboard";
+import { MessageCenter } from "./features/investor-portal/MessageCenter";
+import { InvestorProjectProfile } from "./features/investor-portal/InvestorProjectProfile";
+import { DownloadCenter } from "./features/investor-portal/DownloadCenter";
+import { NotificationCenter as InvestorNotificationCenter } from "./features/investor-portal/NotificationCenter";
+import { InvestorSearch } from "./features/investor-portal/InvestorSearch";
+import { InvestorServiceRequests } from "./features/investor-portal/InvestorServiceRequests";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -149,8 +125,12 @@ function App() {
               <Route path="/admin/dashboard/benchmark" element={<Benchmarking />} />
               <Route path="/admin/monitoring" element={<MonitoringWorkspace />} />
               <Route path="/admin/reports/monitoring" element={<MonitoringReports />} />
+              <Route path="/admin/reports" element={<ReportingCenter />} />
               <Route path="/admin/projects" element={<ProjectDirectory />} />
               <Route path="/admin/projects/:id" element={<ProjectProfile />} />
+              <Route path="/admin/communications" element={<CommunicationCenter />} />
+              <Route path="/admin/documents" element={<EnterpriseDocumentManager />} />
+              <Route path="/admin/compliance" element={<ComplianceCenter />} />
               <Route path="/admin/gis" element={<GeographicIntelligence />} />
               <Route path="/admin/investors" element={<InvestorDirectory />} />
               <Route path="/admin/investors/:id" element={<InvestorProfile />} />
@@ -186,10 +166,14 @@ function App() {
             <Route element={<InvestorLayout />}>
               <Route path="/investor/dashboard" element={<InvestorDashboard />} />
               <Route path="/investor/projects" element={<ProjectDirectory />} />
-              <Route path="/investor/projects/:id" element={<ProjectProfile />} />
-              <Route path="/investor/compliance" element={<div className="p-8"><h1 className="text-2xl font-bold">Compliance & Docs Placeholder</h1></div>} />
-              <Route path="/investor/messages" element={<div className="p-8"><h1 className="text-2xl font-bold">Messages Placeholder</h1></div>} />
-              <Route path="/investor/profile" element={<div className="p-8"><h1 className="text-2xl font-bold">Company Profile Placeholder</h1></div>} />
+              <Route path="/investor/projects/:id" element={<InvestorProjectProfile />} />
+              <Route path="/investor/compliance" element={<ComplianceDashboard />} />
+              <Route path="/investor/messages" element={<MessageCenter />} />
+              <Route path="/investor/service-requests" element={<InvestorServiceRequests />} />
+              <Route path="/investor/profile" element={<CompanyProfile />} />
+              <Route path="/investor/downloads" element={<DownloadCenter />} />
+              <Route path="/investor/notifications" element={<InvestorNotificationCenter />} />
+              <Route path="/investor/search" element={<InvestorSearch />} />
             </Route>
           </Route>
 
@@ -208,6 +192,9 @@ function App() {
               <Route path="audit" element={<AuditLogInspector />} />
               <Route path="performance" element={<PerformanceMonitor />} />
               <Route path="health" element={<DevSystemHealth />} />
+              <Route path="portal-health" element={<PortalHealthDashboard />} />
+              <Route path="investor-seeder" element={<InvestorPortalSeeder />} />
+              <Route path="sprint5-seeders" element={<Sprint5Seeders />} />
               <Route path="docs" element={<DeveloperDocs />} />
               <Route path="settings" element={<SettingsManager />} />
               <Route path="offline" element={<OfflineSimulator />} />

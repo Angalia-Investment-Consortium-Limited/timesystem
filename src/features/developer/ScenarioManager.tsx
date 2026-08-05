@@ -102,6 +102,25 @@ export const ScenarioManager = () => {
             </Button>
           </CardContent>
         </Card>
+
+        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+          <CardHeader>
+            <CardTitle className="text-slate-800 dark:text-slate-300 flex items-center">
+              <Activity className="w-5 h-5 mr-2 text-purple-500" />
+              Sprint 5 Collaboration
+            </CardTitle>
+            <CardDescription>Generates mock messages, documents, compliance alerts, tasks, and meetings for the collaboration portal.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button 
+              className={`w-full ${success === 'sprint5' ? 'bg-green-600 hover:bg-green-700' : 'bg-purple-600 hover:bg-purple-700'} text-white transition-colors`}
+              onClick={() => handleGenerate('sprint5')}
+              disabled={loading !== null}
+            >
+              {getButtonContent('sprint5', 'Generate Scenario')}
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

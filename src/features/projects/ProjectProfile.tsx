@@ -52,6 +52,9 @@ export const ProjectProfile = () => {
     { id: "overview", label: "Overview", icon: FolderKanban },
     { id: "timeline", label: "Timeline & Milestones", icon: Calendar },
     { id: "monitoring", label: "Monitoring", icon: Activity },
+    { id: "tasks", label: "Tasks", icon: CheckCircle2 },
+    { id: "meetings", label: "Meetings", icon: Users },
+    { id: "communications", label: "Communications", icon: MessageSquare },
     { id: "documents", label: "Documents", icon: FileText },
   ];
 
@@ -367,6 +370,33 @@ export const ProjectProfile = () => {
                       </Card>
                     ))
                   )}
+                </div>
+              )}
+
+              {activeTab === "tasks" && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-4">Project Tasks</h3>
+                  <div className="rounded-md border p-8 text-center text-muted-foreground">
+                    No active tasks for this project.
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "meetings" && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-4">Project Meetings</h3>
+                  <div className="rounded-md border p-8 text-center text-muted-foreground">
+                    No upcoming meetings scheduled.
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "communications" && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-4">Communication History</h3>
+                  <div className="rounded-md border p-8 text-center text-muted-foreground">
+                    No recent communications for this project.
+                  </div>
                 </div>
               )}
 

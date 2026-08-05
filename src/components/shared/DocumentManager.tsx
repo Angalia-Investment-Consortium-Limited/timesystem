@@ -73,38 +73,55 @@ export const DocumentManager = ({ documents, onUpload, onDelete, readOnly = fals
         </div>
       ) : (
         <div className="bg-white rounded-lg border border-slate-200 divide-y divide-slate-100">
-          {documents.map((doc) => (
-            <div key={doc.id} className="flex items-center justify-between p-4 hover:bg-slate-50 transition-colors">
-              <div className="flex items-center space-x-4">
-                {getFileIcon(doc.mimeType || '')}
-                <div>
-                  <a href={doc.fileUrl} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-900 hover:underline hover:text-primary">
-                    {doc.fileName}
-                  </a>
-                  <p className="text-xs text-slate-500 flex items-center gap-2">
-                    {formatFileSize(doc.fileSize || 0)} • {format(new Date(doc.createdAt), 'MMM d, yyyy')}
-                    {doc.category && (
-                      <span className="bg-slate-100 px-2 py-0.5 rounded text-slate-600 ml-2">
-                        {doc.category}
-                      </span>
-                    )}
-                  </p>
+          {documents.map((doc) => {
+            const activeVersion = doc.versions?.find(v => v.id === doc.currentVersionId) || doc.versions?.[doc.versions.length - 1];
+            const fileUrl = activeVersion?.fileUrl || "";
+            const mimeType = activeVersion?.mimeType || "";
+            const fileSize = activeVersion?.fileSize || 0;
+            const fileName = doc.title;
+            const formattedDate = (() => {
+              if (!doc.createdAt) return "";
+              try {
+                const date = typeof doc.createdAt.toDate === "function" ? doc.createdAt.toDate() : new Date(doc.createdAt);
+                return format(date, "MMM d, yyyy");
+              } catch (e) {
+                return "";
+              }
+            })();
+
+            return (
+              <div key={doc.id} className="flex items-center justify-between p-4 hover:bg-slate-50 transition-colors">
+                <div className="flex items-center space-x-4">
+                  {getFileIcon(mimeType)}
+                  <div>
+                    <a href={fileUrl} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-900 hover:underline hover:text-primary">
+                      {fileName}
+                    </a>
+                    <p className="text-xs text-slate-500 flex items-center gap-2">
+                      {formatFileSize(fileSize)}{formattedDate ? ` • ${formattedDate}` : ""}
+                      {doc.category && (
+                        <span className="bg-slate-100 px-2 py-0.5 rounded text-slate-600 ml-2">
+                          {doc.category}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button variant="ghost" size="icon" asChild>
+                    <a href={fileUrl} download>
+                      <Download className="h-4 w-4 text-slate-500" />
+                    </a>
+                  </Button>
+                  {!readOnly && onDelete && (
+                    <Button variant="ghost" size="icon" onClick={() => onDelete(doc.id!)}>
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  )}
                 </div>
               </div>
-              <div className="flex space-x-2">
-                <Button variant="ghost" size="icon" asChild>
-                  <a href={doc.fileUrl} download>
-                    <Download className="h-4 w-4 text-slate-500" />
-                  </a>
-                </Button>
-                {!readOnly && onDelete && (
-                  <Button variant="ghost" size="icon" onClick={() => onDelete(doc.id!)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
-                  </Button>
-                )}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
