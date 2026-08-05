@@ -27,23 +27,34 @@ export const KeyboardShortcuts = () => {
             }
             break;
             
-          case 's':
+          case 'f':
             e.preventDefault();
-            if (location.pathname.startsWith('/dev')) {
-              navigate('/dev/generators');
-            }
+            if (location.pathname.startsWith('/dev')) navigate('/dev/flags');
             break;
             
-          case 'r':
+          case 'a':
             e.preventDefault();
-            if (location.pathname.startsWith('/dev')) {
-              navigate('/dev/demo');
-            }
+            if (location.pathname.startsWith('/dev')) navigate('/dev/audit');
+            break;
+            
+          case 'p':
+            e.preventDefault();
+            if (location.pathname.startsWith('/dev')) navigate('/dev/permissions');
             break;
             
           case 'n':
             e.preventDefault();
-            addNotification({ title: "Test Notification", message: "Triggered via Ctrl+Shift+N shortcut.", type: "info" });
+            if (location.pathname.startsWith('/dev')) navigate('/dev/notifications');
+            break;
+            
+          case 'o':
+            e.preventDefault();
+            if (location.pathname.startsWith('/dev')) navigate('/dev/offline');
+            break;
+            
+          case 's':
+            e.preventDefault();
+            if (location.pathname.startsWith('/dev')) navigate('/dev/scenarios');
             break;
             
           default:

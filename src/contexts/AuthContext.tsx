@@ -1,78 +1,166 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { onAuthStateChanged, signOut, sendPasswordResetEmail, User as FirebaseUser } from "firebase/auth";
 import { auth } from "../lib/firebase";
+import { UserProfile, Role, Permission } from "../types/identity";
+import { userRepository, roleRepository } from "../services/repositories/identityRepository";
 
 interface AuthContextType {
-  user: User | { email: string; uid: string } | null;
+  user: FirebaseUser | { email: string; uid: string } | null;
+  userProfile: UserProfile | null;
+  roles: Role[];
+  permissions: Permission[];
   loading: boolean;
   logout: () => Promise<void>;
-  loginAsMock: (email: string) => void;
-  role: "admin" | "investor" | null; // Simulated role for now
+  
+  // Dev & Auth Enhancements
+  switchUser: (email: string, profile: UserProfile, userRoles: Role[]) => void;
+  clearSwitchedUser: () => void;
+  sendUserInvitation: (email: string) => Promise<void>;
+  
+  // Derived state for quick checks
+  hasPermission: (module: string, action: string) => boolean;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  userProfile: null,
+  roles: [],
+  permissions: [],
   loading: true,
   logout: async () => {},
-  loginAsMock: () => {},
-  role: null,
+  switchUser: () => {},
+  clearSwitchedUser: () => {},
+  sendUserInvitation: async () => {},
+  hasPermission: () => false,
 });
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User | { email: string; uid: string } | null>(null);
+  const [user, setUser] = useState<FirebaseUser | { email: string; uid: string } | null>(null);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(true);
-  const [role, setRole] = useState<"admin" | "investor" | null>(null);
+
+  // Helper to resolve profile and roles
+  const resolveIdentity = async (uid: string) => {
+    try {
+      const profile = await userRepository.getByUid(uid);
+      if (profile) {
+        setUserProfile(profile);
+        const resolvedRoles = await Promise.all(
+          profile.roleIds.map(async (roleId) => {
+            const r = await roleRepository.getById(roleId);
+            return r;
+          })
+        );
+        setRoles(resolvedRoles.filter((r) => r !== null) as Role[]);
+      } else {
+        setUserProfile(null);
+        setRoles([]);
+      }
+    } catch (e) {
+      console.error("Error resolving identity", e);
+    }
+  };
 
   useEffect(() => {
-    // Check local storage for mock user first for prototype
-    const mockUserStr = localStorage.getItem("tiseza_mock_user");
-    if (mockUserStr) {
+    // Check local storage for DEV switched user first
+    const switchedUserStr = localStorage.getItem("tiseza_dev_switched_user");
+    if (switchedUserStr) {
       try {
-        const mockUser = JSON.parse(mockUserStr);
-        setUser(mockUser);
-        setRole(mockUser.email.includes("admin") || mockUser.email.includes("tiseza") ? "admin" : "investor");
+        const { email, profile, userRoles } = JSON.parse(switchedUserStr);
+        setUser({ email, uid: profile.uid });
+        setUserProfile(profile);
+        setRoles(userRoles);
         setLoading(false);
         return;
       } catch (e) {
-        console.error("Failed to parse mock user", e);
+        console.error("Failed to parse switched user", e);
       }
     }
 
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    // Otherwise use real Firebase auth
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
-      // For prototype, if email contains "admin" or "tiseza", we assign admin role
-      if (firebaseUser?.email?.includes("admin") || firebaseUser?.email?.includes("tiseza")) {
-        setRole("admin");
-      } else if (firebaseUser) {
-        setRole("investor");
+      if (firebaseUser) {
+        await resolveIdentity(firebaseUser.uid);
       } else {
-        setRole(null);
+        setUserProfile(null);
+        setRoles([]);
       }
       setLoading(false);
     });
     return () => unsubscribe();
   }, []);
 
-  const loginAsMock = (email: string) => {
-    const mockUser = { email, uid: `mock-${Date.now()}` };
-    localStorage.setItem("tiseza_mock_user", JSON.stringify(mockUser));
-    setUser(mockUser);
-    setRole(email.includes("admin") || email.includes("tiseza") ? "admin" : "investor");
+  const switchUser = (email: string, profile: UserProfile, userRoles: Role[]) => {
+    localStorage.setItem(
+      "tiseza_dev_switched_user",
+      JSON.stringify({ email, profile, userRoles })
+    );
+    setUser({ email, uid: profile.uid });
+    setUserProfile(profile);
+    setRoles(userRoles);
+  };
+
+  const clearSwitchedUser = () => {
+    localStorage.removeItem("tiseza_dev_switched_user");
+    // Reload page to re-trigger onAuthStateChanged naturally
+    window.location.reload();
   };
 
   const logout = async () => {
-    localStorage.removeItem("tiseza_mock_user");
+    localStorage.removeItem("tiseza_dev_switched_user");
     try {
       await signOut(auth);
     } catch (e) {
-      // Ignore firebase sign out errors if we were mock logged in
+      console.error("Logout error", e);
     }
     setUser(null);
-    setRole(null);
+    setUserProfile(null);
+    setRoles([]);
   };
 
+  const sendUserInvitation = async (email: string) => {
+    // Send password reset email as invitation
+    await sendPasswordResetEmail(auth, email);
+  };
+
+  // Compile permissions across all roles
+  const permissions = roles.reduce((acc, role) => {
+    role.permissions.forEach((perm) => {
+      const existing = acc.find((p) => p.module === perm.module);
+      if (existing) {
+        // Merge actions
+        existing.actions = Array.from(new Set([...existing.actions, ...perm.actions]));
+      } else {
+        acc.push({ ...perm });
+      }
+    });
+    return acc;
+  }, [] as Permission[]);
+
+  const hasPermission = useCallback((moduleName: string, actionName: string) => {
+    // If DEV role is system admin, maybe shortcut? We'll rely on actual permissions.
+    const perm = permissions.find((p) => p.module === moduleName);
+    if (!perm) return false;
+    return perm.actions.includes(actionName as any);
+  }, [permissions]);
+
   return (
-    <AuthContext.Provider value={{ user, loading, logout, loginAsMock, role }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        userProfile,
+        roles,
+        permissions,
+        loading,
+        logout,
+        switchUser,
+        clearSwitchedUser,
+        sendUserInvitation,
+        hasPermission,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

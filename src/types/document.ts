@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BaseEntitySchema } from "./index";
+import { BaseEntitySchema } from "./base";
 
 export const DocumentSchema = BaseEntitySchema.extend({
   entityId: z.string().min(1, "Entity ID is required"), // Can be investorId or projectId

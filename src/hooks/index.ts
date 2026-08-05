@@ -9,12 +9,17 @@ export const useAuth = useAuthOriginal;
 export { useSettings, useNotification, useOnlineStatus, useFeatureFlags };
 
 export const useRole = () => {
-  const { role } = useAuth();
-  return role;
+  const { roles, user } = useAuth();
+  if (roles.length > 0) {
+    return roles.some(r => r.name.toLowerCase() === "investor") ? "investor" : "admin";
+  }
+  if (user?.email?.includes("investor")) return "investor";
+  if (user) return "admin";
+  return null;
 };
 
 export const usePortal = () => {
-  const { role } = useAuth();
+  const role = useRole();
   if (role === "investor") return "investor";
   if (role === "admin" || role === "officer") return "internal";
   return null;

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { LayoutDashboard, Users, FolderKanban, Settings, LogOut, Bell, Search, Map, Menu, X, Database, Upload, Wand2 } from "lucide-react";
 
 export const InternalLayout = () => {
-  const { user, logout } = useAuth();
+  const { user, userProfile, roles, hasPermission, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -15,16 +15,30 @@ export const InternalLayout = () => {
     navigate("/");
   };
 
-  const navItems = [
-    { icon: LayoutDashboard, label: "Dashboard", href: "/admin/dashboard" },
-    { icon: FolderKanban, label: "Projects", href: "/admin/projects" },
-    { icon: Map, label: "GIS Mapping", href: "/admin/gis" },
-    { icon: Users, label: "Investors", href: "/admin/investors" },
-    { icon: Database, label: "Master Data", href: "/admin/master-data" },
-    { icon: Upload, label: "Data Import", href: "/admin/import" },
-    { icon: Wand2, label: "Generators", href: "/admin/generators" },
-    { icon: Settings, label: "Settings", href: "/admin/settings" },
-  ];
+  const navItems = [];
+  
+  if (hasPermission("Dashboard", "view")) {
+    navItems.push({ icon: LayoutDashboard, label: "Dashboard", href: "/admin/dashboard" });
+  }
+  if (hasPermission("Projects", "view")) {
+    navItems.push({ icon: FolderKanban, label: "Projects", href: "/admin/projects" });
+    navItems.push({ icon: Map, label: "GIS Mapping", href: "/admin/gis" });
+  }
+  if (hasPermission("Investors", "view")) {
+    navItems.push({ icon: Users, label: "Investors", href: "/admin/investors" });
+  }
+  if (hasPermission("Administration", "view")) {
+    navItems.push({ icon: Users, label: "User Management", href: "/admin/users" });
+    navItems.push({ icon: Database, label: "Organization", href: "/admin/organization" });
+  }
+  if (hasPermission("Settings", "view")) {
+    navItems.push({ icon: Database, label: "Master Data", href: "/admin/master-data" });
+    navItems.push({ icon: Upload, label: "Data Import", href: "/admin/import" });
+    navItems.push({ icon: Wand2, label: "Generators", href: "/admin/generators" });
+    navItems.push({ icon: Settings, label: "Settings", href: "/admin/settings" });
+  }
+  
+  const displayRole = roles.length > 0 ? roles[0].name : "Internal User";
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -61,18 +75,22 @@ export const InternalLayout = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              <button className="p-1 rounded-full text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-colors">
+              <button 
+                className="p-1 rounded-full text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-colors relative"
+                onClick={() => navigate("/admin/notifications")}
+              >
                 <Bell className="h-5 w-5" />
+                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border border-primary"></span>
               </button>
               
               <div className="flex items-center gap-2 border-l border-primary-foreground/20 pl-4">
                 <div className="text-sm text-right hidden sm:block">
-                  <p className="font-medium">{user?.email}</p>
-                  <p className="text-primary-foreground/70 text-xs">M&E Officer</p>
+                  <p className="font-medium">{userProfile ? `${userProfile.firstName} ${userProfile.lastName}` : user?.email}</p>
+                  <p className="text-primary-foreground/70 text-xs">{displayRole}</p>
                 </div>
-                <div className="h-8 w-8 rounded-full bg-primary-foreground/20 flex items-center justify-center font-bold">
-                  {user?.email?.charAt(0).toUpperCase()}
-                </div>
+                <Link to="/admin/profile" className="h-8 w-8 rounded-full bg-primary-foreground/20 flex items-center justify-center font-bold hover:bg-primary-foreground/30 transition-colors cursor-pointer">
+                  {userProfile?.firstName?.charAt(0) || user?.email?.charAt(0)?.toUpperCase()}
+                </Link>
               </div>
             </div>
           </div>

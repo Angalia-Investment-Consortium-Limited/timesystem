@@ -14,7 +14,7 @@ export const LoginPage = ({ type }: { type: "internal" | "investor" }) => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const { loginAsMock } = useAuth();
+  const { switchUser } = useAuth();
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -24,8 +24,23 @@ export const LoginPage = ({ type }: { type: "internal" | "investor" }) => {
     try {
       // Prototype bypass for quick access
       if (email === "admin@tiseza.go.tz" || email === "investor@example.com") {
-        // Bypass Firebase auth and use mock local auth for prototype
-        loginAsMock(email);
+        switchUser(email, {
+          uid: "mock-uid",
+          email,
+          firstName: email === "admin@tiseza.go.tz" ? "System" : "Investor",
+          lastName: email === "admin@tiseza.go.tz" ? "Administrator" : "User",
+          status: "active",
+          roleIds: [],
+          assignments: { regionIds: [], sectorIds: [], projectIds: [], investorIds: [] },
+          isDeleted: false,
+        }, [
+          {
+            name: email === "admin@tiseza.go.tz" ? "Administrator" : "Investor",
+            permissions: [],
+            isSystemDefault: true,
+            isDeleted: false,
+          }
+        ]);
         navigate(type === "internal" ? "/admin/dashboard" : "/investor/dashboard");
       } else {
         await signInWithEmailAndPassword(auth, email, password);

@@ -20,6 +20,16 @@ import { SecurityPlayground } from "./features/developer/SecurityPlayground";
 import { DatabaseExplorer } from "./features/developer/DatabaseExplorer";
 import { DeveloperDocs } from "./features/developer/DeveloperDocs";
 import { KeyboardShortcuts } from "./features/developer/KeyboardShortcuts";
+import { ScenarioManager } from "./features/developer/ScenarioManager";
+import { RepositoryInspector } from "./features/developer/RepositoryInspector";
+import { ApiPlayground } from "./features/developer/ApiPlayground";
+import { IntegrationSandbox } from "./features/developer/IntegrationSandbox";
+import { PermissionSimulator } from "./features/developer/PermissionSimulator";
+import { NotificationSimulator } from "./features/developer/NotificationSimulator";
+import { AuditLogInspector } from "./features/developer/AuditLogInspector";
+import { PerformanceMonitor } from "./features/developer/PerformanceMonitor";
+import { SystemHealth as DevSystemHealth } from "./features/developer/SystemHealth";
+import { OfflineSimulator } from "./features/developer/OfflineSimulator";
 import { ProtectedRoute } from "./components/layout/ProtectedRoute";
 import { InternalLayout } from "./components/layout/InternalLayout";
 import { InvestorLayout } from "./components/layout/InvestorLayout";
@@ -33,8 +43,26 @@ import { ProjectDirectory } from "./features/projects/ProjectDirectory";
 import { ProjectProfile } from "./features/projects/ProjectProfile";
 import { ExcelImportWizard } from "./features/admin/ExcelImportWizard";
 import { DatasetGenerator } from "./features/admin/DatasetGenerator";
-
+import { UserManagement } from "./features/admin/UserManagement";
+import { OrganizationStructure } from "./features/admin/OrganizationStructure";
 import { AdminDashboard } from "./features/dashboard/AdminDashboard";
+import { SettingsLayout } from "./features/settings/SettingsLayout";
+import { GeneralSettings } from "./features/settings/pages/GeneralSettings";
+import { OrganizationProfile } from "./features/settings/pages/OrganizationProfile";
+import { RolePermissionMatrix } from "./features/settings/pages/RolePermissionMatrix";
+import { SystemConfig } from "./features/settings/pages/SystemConfig";
+import { FeatureManagement } from "./features/settings/pages/FeatureManagement";
+import { IntegrationsDashboard } from "./features/settings/pages/IntegrationsDashboard";
+import { AuditLogViewer } from "./features/settings/pages/AuditLogViewer";
+import { ActivityFeed } from "./features/settings/pages/ActivityFeed";
+import { SystemHealth } from "./features/settings/pages/SystemHealth";
+import { UserProfile } from "./features/profile/UserProfile";
+import { NotificationCenter } from "./features/notifications/NotificationCenter";
+import { MonitoringWorkspace } from "./features/monitoring/MonitoringWorkspace";
+import { RegionalIntelligence } from "./features/dashboard/RegionalIntelligence";
+import { SectorIntelligence } from "./features/dashboard/SectorIntelligence";
+import { MonitoringReports } from "./features/reports/MonitoringReports";
+import { MonitoringTools } from "./features/developer/monitoring/MonitoringTools";
 
 const InvestorDashboard = () => (
   <div className="space-y-6">
@@ -83,20 +111,39 @@ function App() {
           <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
             <Route element={<InternalLayout />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/dashboard/regional" element={<RegionalIntelligence />} />
+              <Route path="/admin/dashboard/sector" element={<SectorIntelligence />} />
+              <Route path="/admin/monitoring" element={<MonitoringWorkspace />} />
+              <Route path="/admin/reports/monitoring" element={<MonitoringReports />} />
               <Route path="/admin/projects" element={<ProjectDirectory />} />
               <Route path="/admin/projects/:id" element={<ProjectProfile />} />
               <Route path="/admin/gis" element={<div className="p-8"><h1 className="text-2xl font-bold">GIS Mapping Placeholder</h1></div>} />
               <Route path="/admin/investors" element={<InvestorDirectory />} />
               <Route path="/admin/investors/:id" element={<InvestorProfile />} />
+              <Route path="/admin/users" element={<UserManagement />} />
+              <Route path="/admin/organization" element={<OrganizationStructure />} />
               <Route path="/admin/import" element={<ExcelImportWizard />} />
               <Route path="/admin/generators" element={<DatasetGenerator />} />
-              <Route path="/admin/settings" element={<div className="p-8"><h1 className="text-2xl font-bold">Settings Placeholder</h1></div>} />
+              <Route path="/admin/settings" element={<SettingsLayout />}>
+                <Route index element={<GeneralSettings />} />
+                <Route path="organization" element={<OrganizationProfile />} />
+                <Route path="permissions" element={<RolePermissionMatrix />} />
+                <Route path="config" element={<SystemConfig />} />
+                <Route path="features" element={<FeatureManagement />} />
+                <Route path="integrations" element={<IntegrationsDashboard />} />
+                <Route path="audit-logs" element={<AuditLogViewer />} />
+                <Route path="activity" element={<ActivityFeed />} />
+                <Route path="health" element={<SystemHealth />} />
+              </Route>
               
               {/* Master Data Routes */}
               <Route path="/admin/master-data" element={<MasterDataLayout />}>
                 <Route index element={<Navigate to="regions" replace />} />
                 <Route path=":collection" element={<MasterDataList />} />
               </Route>
+              
+              <Route path="/admin/profile" element={<UserProfile />} />
+              <Route path="/admin/notifications" element={<NotificationCenter />} />
             </Route>
           </Route>
 
@@ -104,7 +151,8 @@ function App() {
           <Route element={<ProtectedRoute allowedRoles={["investor"]} />}>
             <Route element={<InvestorLayout />}>
               <Route path="/investor/dashboard" element={<InvestorDashboard />} />
-              <Route path="/investor/projects" element={<div className="p-8"><h1 className="text-2xl font-bold">My Projects Placeholder</h1></div>} />
+              <Route path="/investor/projects" element={<ProjectDirectory />} />
+              <Route path="/investor/projects/:id" element={<ProjectProfile />} />
               <Route path="/investor/compliance" element={<div className="p-8"><h1 className="text-2xl font-bold">Compliance & Docs Placeholder</h1></div>} />
               <Route path="/investor/messages" element={<div className="p-8"><h1 className="text-2xl font-bold">Messages Placeholder</h1></div>} />
               <Route path="/investor/profile" element={<div className="p-8"><h1 className="text-2xl font-bold">Company Profile Placeholder</h1></div>} />
@@ -115,18 +163,24 @@ function App() {
           <Route path="/dev" element={<DeveloperRoute />}>
             <Route element={<DeveloperLayout />}>
               <Route index element={<DeveloperDashboard />} />
-              <Route path="demo" element={<DemoControlCenter />} />
-              <Route path="generators" element={<DatasetGeneratorPage />} />
+              <Route path="scenarios" element={<ScenarioManager />} />
+              <Route path="explorer" element={<DatabaseExplorer />} />
+              <Route path="repositories" element={<RepositoryInspector />} />
+              <Route path="api" element={<ApiPlayground />} />
+              <Route path="integrations" element={<IntegrationSandbox />} />
               <Route path="flags" element={<FeatureFlagsManager />} />
+              <Route path="permissions" element={<PermissionSimulator />} />
+              <Route path="notifications" element={<NotificationSimulator />} />
+              <Route path="audit" element={<AuditLogInspector />} />
+              <Route path="performance" element={<PerformanceMonitor />} />
+              <Route path="health" element={<DevSystemHealth />} />
+              <Route path="docs" element={<DeveloperDocs />} />
               <Route path="settings" element={<SettingsManager />} />
-              <Route path="simulators" element={<Simulators />} />
-              <Route path="import" element={<ImportSandbox />} />
+              <Route path="offline" element={<OfflineSimulator />} />
+              <Route path="monitoring" element={<MonitoringTools />} />
               <Route path="components" element={<ComponentLibrary />} />
               <Route path="theme" element={<ThemePlayground />} />
               <Route path="routes" element={<RouteInspector />} />
-              <Route path="security" element={<SecurityPlayground />} />
-              <Route path="explorer" element={<DatabaseExplorer />} />
-              <Route path="docs" element={<DeveloperDocs />} />
             </Route>
           </Route>
 

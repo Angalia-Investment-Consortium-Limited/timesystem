@@ -10,10 +10,16 @@ const COLLECTIONS = [
   "users",
   "investors",
   "projects",
-  "masterData_regions",
-  "masterData_sectors",
+  "monitoring_records",
+  "milestones",
+  "notifications",
+  "settings",
+  "permissions",
+  "feature_flags",
+  "audit_logs",
   "documents",
-  "activities"
+  "masterData_regions",
+  "masterData_sectors"
 ];
 
 export const DatabaseExplorer = () => {
@@ -142,11 +148,17 @@ export const DatabaseExplorer = () => {
                           </div>
                         </td>
                         <td className="px-4 py-3 text-right space-x-2">
-                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-blue-400 hover:text-blue-300 hover:bg-blue-900/20" onClick={() => alert(JSON.stringify(doc, null, 2))}>
+                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-blue-400 hover:text-blue-300 hover:bg-blue-900/20" onClick={() => alert(JSON.stringify(doc, null, 2))} title="View">
                             <Eye className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-amber-400 hover:text-amber-300 hover:bg-amber-900/20">
+                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-amber-400 hover:text-amber-300 hover:bg-amber-900/20" title="Edit">
                             <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" className="h-8 text-xs px-2 text-cyan-600 dark:text-cyan-400 hover:text-cyan-300 hover:bg-cyan-900/20" title="Clone">
+                            Clone
+                          </Button>
+                          <Button variant="ghost" size="sm" className="h-8 text-xs px-2 text-purple-600 dark:text-purple-400 hover:text-purple-300 hover:bg-purple-900/20" title="Seed Data">
+                            Seed
                           </Button>
                           <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-red-400 hover:text-red-300 hover:bg-red-900/20" onClick={() => handleDelete(doc.id)}>
                             <Trash2 className="w-4 h-4" />

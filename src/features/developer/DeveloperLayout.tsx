@@ -13,25 +13,37 @@ import {
   FileDown,
   BookOpen,
   ArrowLeft,
-  X
+  X,
+  Play,
+  Server,
+  Webhook,
+  Link,
+  Key,
+  Bell,
+  ShieldAlert,
+  Gauge,
+  HeartPulse
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNotification, useSettings } from "../../hooks";
 
 const navItems = [
   { path: "/dev", label: "Dashboard", icon: Activity, exact: true },
-  { path: "/dev/demo", label: "Demo Control", icon: Database },
-  { path: "/dev/generators", label: "Generators", icon: Code },
+  { path: "/dev/scenarios", label: "Scenario Manager", icon: Play },
+  { path: "/dev/explorer", label: "Firestore Explorer", icon: Database },
+  { path: "/dev/repositories", label: "Repository Inspector", icon: Server },
+  { path: "/dev/api", label: "API Playground", icon: Webhook },
+  { path: "/dev/integrations", label: "Integration Sandbox", icon: Link },
   { path: "/dev/flags", label: "Feature Flags", icon: ToggleLeft },
-  { path: "/dev/settings", label: "Settings", icon: Settings },
-  { path: "/dev/simulators", label: "Simulators", icon: WifiOff },
-  { path: "/dev/import", label: "Import Sandbox", icon: FileDown },
-  { path: "/dev/components", label: "Components", icon: Component },
-  { path: "/dev/theme", label: "Theme Playground", icon: Palette },
-  { path: "/dev/routes", label: "Route Inspector", icon: Route },
-  { path: "/dev/security", label: "Security Playground", icon: Shield },
-  { path: "/dev/explorer", label: "Database Explorer", icon: Database },
+  { path: "/dev/permissions", label: "Permission Simulator", icon: Key },
+  { path: "/dev/notifications", label: "Notification Simulator", icon: Bell },
+  { path: "/dev/audit", label: "Audit Inspector", icon: ShieldAlert },
+  { path: "/dev/performance", label: "Performance", icon: Gauge },
+  { path: "/dev/health", label: "System Health", icon: HeartPulse },
   { path: "/dev/docs", label: "Documentation", icon: BookOpen },
+  { path: "/dev/settings", label: "Settings Viewer", icon: Settings },
+  { path: "/dev/offline", label: "Offline Tools", icon: WifiOff },
+  { path: "/dev/monitoring", label: "Monitoring Tools", icon: Activity },
 ];
 
 export const DeveloperLayout = () => {
@@ -61,7 +73,7 @@ export const DeveloperLayout = () => {
                 `flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
                   isActive
                     ? "bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400"
-                    : "hover:bg-slate-100 dark:bg-slate-800 hover:text-slate-100"
+                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                 }`
               }
             >
@@ -74,7 +86,7 @@ export const DeveloperLayout = () => {
         <div className="p-4 border-t border-slate-200 dark:border-slate-800">
           <Button 
             variant="outline" 
-            className="w-full border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:bg-slate-800 hover:text-white"
+            className="w-full border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white text-slate-700 dark:text-slate-300"
             onClick={() => navigate("/")}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />

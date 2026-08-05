@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BaseEntitySchema, StatusSchema } from "./index";
+import { BaseEntitySchema, StatusSchema } from "./base";
 
 export const MasterDataSchema = BaseEntitySchema.extend({
   name: z.string().min(1, "Name is required"),
